@@ -20,7 +20,6 @@
   ])
 
   let copied = $state<string | null>(null)
-  let saveName = $state('')
   let saves = $state<SavedPalette[]>(loadSaves())
 
   async function copy(label: string, hex: string) {
@@ -30,9 +29,8 @@
   }
 
   function save() {
-    const entry = addSave(saveName || `パレット ${saves.length + 1}`, palette.snapshot())
+    const entry = addSave(`パレット ${saves.length + 1}`, palette.snapshot())
     saves = [entry, ...saves]
-    saveName = ''
   }
 
   function load(entry: SavedPalette) {
@@ -78,14 +76,8 @@
   </div>
 
   <div class="mt-8 space-y-3 rounded-lg border border-border bg-card p-4">
-    <h3 class="text-sm font-semibold">お気に入りに保存</h3>
-    <div class="flex gap-2">
-      <input
-        type="text"
-        bind:value={saveName}
-        placeholder="名前（例: 主人公）"
-        class="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
-      />
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-sm font-semibold">お気に入り</h3>
       <button
         type="button"
         onclick={save}
