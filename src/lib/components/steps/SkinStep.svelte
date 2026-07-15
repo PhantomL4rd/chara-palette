@@ -5,7 +5,7 @@
   import StepShell from '../StepShell.svelte'
   import { skinToOklch } from '$lib/color'
 
-  const impressions: SkinImpression[] = ['明るい', '標準', '健康的', '日焼け']
+  const impressions: SkinImpression[] = ['明るい', '標準', '健康的', '日焼け', '焦げ']
   const undertones: SkinUndertone[] = ['黄み', 'ニュートラル', '赤み', '青み']
 </script>
 

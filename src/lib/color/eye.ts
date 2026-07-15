@@ -1,21 +1,57 @@
 import { clampToSrgb } from './oklch'
-import type { EyeRelation, Oklch } from './types'
+import type { EyeStyle, Oklch } from './types'
 
-export function eyeCandidates(hair: Oklch, relation: EyeRelation): Oklch[] {
-  if (relation === '髪と同じ') {
-    const ls = [0.35, 0.5, 0.65, 0.8]
-    const cs = [Math.max(hair.c - 0.03, 0.03), hair.c + 0.04, hair.c + 0.12]
-    return ls.flatMap((l) => cs.map((c) => clampToSrgb({ l, c: Math.min(c, 0.3), h: hair.h })))
-  }
+const NATURAL: Oklch[] = [
+  { l: 0.28, c: 0.05, h: 55 },
+  { l: 0.4, c: 0.07, h: 58 },
+  { l: 0.5, c: 0.09, h: 65 },
+  { l: 0.55, c: 0.09, h: 80 },
+  { l: 0.4, c: 0.07, h: 130 },
+  { l: 0.5, c: 0.08, h: 145 },
+  { l: 0.55, c: 0.08, h: 190 },
+  { l: 0.5, c: 0.09, h: 230 },
+  { l: 0.38, c: 0.08, h: 240 },
+  { l: 0.65, c: 0.03, h: 240 },
+  { l: 0.55, c: 0.02, h: 60 },
+  { l: 0.35, c: 0.05, h: 25 },
+]
 
-  if (relation === '少し鮮やか') {
-    const c = Math.min(hair.c + 0.06, 0.22)
-    const l = 0.55
-    return Array.from({ length: 12 }, (_, i) => clampToSrgb({ l, c, h: i * 30 }))
-  }
+const VIVID: Oklch[] = [
+  { l: 0.5, c: 0.2, h: 30 },
+  { l: 0.55, c: 0.18, h: 50 },
+  { l: 0.55, c: 0.18, h: 90 },
+  { l: 0.5, c: 0.2, h: 130 },
+  { l: 0.55, c: 0.18, h: 175 },
+  { l: 0.55, c: 0.2, h: 210 },
+  { l: 0.5, c: 0.22, h: 245 },
+  { l: 0.5, c: 0.2, h: 275 },
+  { l: 0.55, c: 0.22, h: 310 },
+  { l: 0.5, c: 0.22, h: 350 },
+  { l: 0.5, c: 0.2, h: 15 },
+  { l: 0.6, c: 0.15, h: 195 },
+]
 
-  const l = 0.55
-  const c = 0.25
-  const startHue = (hair.h + 180) % 360
-  return Array.from({ length: 12 }, (_, i) => clampToSrgb({ l, c, h: (startHue + i * 30) % 360 }))
+const FANTASY: Oklch[] = [
+  { l: 0.55, c: 0.16, h: 20 },
+  { l: 0.5, c: 0.18, h: 350 },
+  { l: 0.55, c: 0.14, h: 320 },
+  { l: 0.45, c: 0.18, h: 295 },
+  { l: 0.65, c: 0.08, h: 275 },
+  { l: 0.5, c: 0.14, h: 225 },
+  { l: 0.65, c: 0.1, h: 205 },
+  { l: 0.7, c: 0.04, h: 200 },
+  { l: 0.6, c: 0.09, h: 160 },
+  { l: 0.5, c: 0.12, h: 135 },
+  { l: 0.65, c: 0.13, h: 85 },
+  { l: 0.75, c: 0.02, h: 85 },
+]
+
+const PALETTES: Record<EyeStyle, Oklch[]> = {
+  自然: NATURAL,
+  華やか: VIVID,
+  ファンタジー: FANTASY,
+}
+
+export function eyeCandidates(style: EyeStyle): Oklch[] {
+  return PALETTES[style].map((c) => clampToSrgb(c))
 }

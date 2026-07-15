@@ -5,6 +5,7 @@ const IMPRESSION_L: Record<SkinImpression, number> = {
   標準: 0.8,
   健康的: 0.7,
   日焼け: 0.55,
+  焦げ: 0.38,
 }
 
 const UNDERTONE_HUE: Record<SkinUndertone, number> = {
@@ -45,6 +46,12 @@ const CLAMP_TABLE: Record<SkinImpression, Record<SkinUndertone, Partial<Oklch>>>
     ニュートラル: { c: 0.07, l: 0.55 },
     赤み: { c: 0.095, l: 0.55 },
     青み: { c: 0.055, h: 32, l: 0.58 },
+  },
+  焦げ: {
+    黄み: { c: 0.065, l: 0.38, h: 68 },
+    ニュートラル: { c: 0.055, l: 0.38, h: 55 },
+    赤み: { c: 0.075, l: 0.38, h: 38 },
+    青み: { c: 0.04, h: 40, l: 0.42 },
   },
 }
 

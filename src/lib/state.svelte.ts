@@ -10,7 +10,7 @@ import {
   clampToSrgb,
 } from './color'
 import type {
-  EyeRelation,
+  EyeStyle,
   HairImpression,
   LipFamily,
   Oklch,
@@ -46,7 +46,7 @@ class PaletteStore {
   meshEnabled: boolean = $state(false)
   meshPick: Oklch | null = $state(null)
 
-  eyeRelation: EyeRelation = $state('少し鮮やか')
+  eyeStyle: EyeStyle = $state('自然')
   eyeLeft: Oklch | null = $state(null)
   heterochromia: boolean = $state(false)
   eyeRight: Oklch | null = $state(null)
@@ -62,9 +62,7 @@ class PaletteStore {
   )
   hairChoices: Oklch[] = $derived(hairCandidates(this.hairTheme))
   meshChoices: Oklch[] = $derived(this.hairPick ? meshCandidates(this.hairPick) : [])
-  eyeChoices: Oklch[] = $derived(
-    this.hairPick ? eyeCandidates(this.hairPick, this.eyeRelation) : [],
-  )
+  eyeChoices: Oklch[] = $derived(eyeCandidates(this.eyeStyle))
   lipChoices: Oklch[] = $derived(lipCandidates(this.skinUndertone, this.lipFamily))
   cheekChoices: Oklch[] = $derived(cheekCandidates(this.skinUndertone))
   eyeshadowChoices: Oklch[] = $derived(eyeshadowCandidates(this.skinUndertone))
@@ -73,8 +71,6 @@ class PaletteStore {
   setHair(color: Oklch) {
     this.hairPick = color
     this.meshPick = null
-    this.eyeLeft = null
-    this.eyeRight = null
   }
 
   updateColor(

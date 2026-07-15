@@ -1,32 +1,32 @@
 <script lang="ts">
-  import type { EyeRelation } from '$lib/color/types'
+  import type { EyeStyle } from '$lib/color/types'
   import { palette } from '$lib/state.svelte'
   import CandidateGrid from '../CandidateGrid.svelte'
   import FineTuner from '../FineTuner.svelte'
   import StepShell from '../StepShell.svelte'
 
-  const relations: EyeRelation[] = ['髪と同じ', '少し鮮やか', 'コントラスト強め']
+  const styles: EyeStyle[] = ['自然', '華やか', 'ファンタジー']
 </script>
 
 <StepShell
   title="目の色"
-  subtitle="髪との関係性を選び、色を選ぶ"
+  subtitle="タイプを選んで、色を選ぶ"
   canGoNext={palette.eyeLeft !== null && (!palette.heterochromia || palette.eyeRight !== null)}
 >
   <div class="space-y-6">
     <div>
-      <div class="mb-2 text-xs text-muted-foreground">髪との関係</div>
+      <div class="mb-2 text-xs text-muted-foreground">タイプ</div>
       <div class="flex gap-2">
-        {#each relations as rel (rel)}
+        {#each styles as st (st)}
           <button
             type="button"
-            onclick={() => (palette.eyeRelation = rel)}
+            onclick={() => (palette.eyeStyle = st)}
             class="rounded-md border border-border px-3 py-1.5 text-sm transition"
-            class:bg-primary={palette.eyeRelation === rel}
-            class:text-primary-foreground={palette.eyeRelation === rel}
-            class:bg-secondary={palette.eyeRelation !== rel}
+            class:bg-primary={palette.eyeStyle === st}
+            class:text-primary-foreground={palette.eyeStyle === st}
+            class:bg-secondary={palette.eyeStyle !== st}
           >
-            {rel}
+            {st}
           </button>
         {/each}
       </div>
