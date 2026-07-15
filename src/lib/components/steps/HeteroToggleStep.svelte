@@ -4,7 +4,7 @@
   import StepShell from '../StepShell.svelte'
 </script>
 
-<StepShell title="異色目" subtitle="左右で違う色にしますか" autoAdvance>
+<StepShell title="オッドアイ" subtitle="左右で違う色にしますか" autoAdvance>
   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
     <BigButton
       selected={palette.heterochromia === true}
@@ -13,7 +13,7 @@
         palette.next()
       }}
     >
-      <span>異色目にする</span>
+      <span>オッドアイにする</span>
     </BigButton>
     <BigButton
       selected={palette.heterochromia === false}
