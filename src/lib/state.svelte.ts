@@ -74,7 +74,7 @@ class PaletteStore {
 
   vividness: number = $derived.by(() => {
     const hair = { くすみ: 0.7, ナチュラル: 1.0, 鮮やか: 1.35 }[this.hairTheme]
-    const eye = { 自然: 0.85, 華やか: 1.2, ファンタジー: 1.1 }[this.eyeStyle]
+    const eye = { くすみ: 0.65, 自然: 0.85, 華やか: 1.2, ファンタジー: 1.1 }[this.eyeStyle]
     return (hair + eye) / 2
   })
 

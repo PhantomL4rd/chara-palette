@@ -8,6 +8,7 @@
     canSkip?: boolean
     nextLabel?: string
     canGoNext?: boolean
+    autoAdvance?: boolean
     children: Snippet
   }
 
@@ -17,6 +18,7 @@
     canSkip = false,
     nextLabel = '次へ',
     canGoNext = true,
+    autoAdvance = false,
     children,
   }: Props = $props()
 
@@ -57,14 +59,16 @@
             スキップ
           </button>
         {/if}
-        <button
-          type="button"
-          disabled={!canGoNext}
-          onclick={() => palette.next()}
-          class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {nextLabel}
-        </button>
+        {#if !autoAdvance}
+          <button
+            type="button"
+            disabled={!canGoNext}
+            onclick={() => palette.next()}
+            class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {nextLabel}
+          </button>
+        {/if}
       </div>
     </div>
   {/if}

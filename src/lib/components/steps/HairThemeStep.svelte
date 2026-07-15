@@ -11,10 +11,16 @@
   ]
 </script>
 
-<StepShell title="髪の印象" subtitle="どんな雰囲気にしますか">
+<StepShell title="髪の印象" subtitle="どんな雰囲気にしますか" autoAdvance>
   <div class="space-y-3">
     {#each themes as t (t.key)}
-      <BigButton selected={palette.hairTheme === t.key} onclick={() => (palette.hairTheme = t.key)}>
+      <BigButton
+        selected={palette.hairTheme === t.key}
+        onclick={() => {
+          palette.hairTheme = t.key
+          palette.next()
+        }}
+      >
         <span class="flex flex-col">
           <span>{t.key}</span>
           <span class="text-xs font-normal opacity-80">{t.caption}</span>

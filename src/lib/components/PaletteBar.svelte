@@ -31,10 +31,13 @@
           class="flex items-center justify-center text-[10px] font-medium"
           style:flex-grow={seg.flex}
           style:background-color={seg.hex}
-          style:color={seg.hex}
           title={`${seg.label} ${seg.hex}`}
         >
-          <span class="invert-[.7] mix-blend-difference">{seg.label}</span>
+          <span
+            class="text-black"
+            style="text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;"
+            >{seg.label}</span
+          >
         </div>
       {/each}
     </div>

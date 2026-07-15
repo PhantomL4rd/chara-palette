@@ -1,6 +1,21 @@
 import { clampToSrgb } from './oklch'
 import type { EyeStyle, Oklch } from './types'
 
+const MUTED: Oklch[] = [
+  { l: 0.45, c: 0.03, h: 240 },
+  { l: 0.55, c: 0.04, h: 220 },
+  { l: 0.5, c: 0.04, h: 195 },
+  { l: 0.5, c: 0.05, h: 160 },
+  { l: 0.55, c: 0.05, h: 130 },
+  { l: 0.55, c: 0.04, h: 100 },
+  { l: 0.5, c: 0.05, h: 70 },
+  { l: 0.45, c: 0.05, h: 40 },
+  { l: 0.5, c: 0.05, h: 20 },
+  { l: 0.5, c: 0.05, h: 340 },
+  { l: 0.55, c: 0.05, h: 300 },
+  { l: 0.5, c: 0.05, h: 270 },
+]
+
 const NATURAL: Oklch[] = [
   { l: 0.28, c: 0.05, h: 55 },
   { l: 0.4, c: 0.07, h: 58 },
@@ -48,6 +63,7 @@ const FANTASY: Oklch[] = [
 
 const PALETTES: Record<EyeStyle, Oklch[]> = {
   自然: NATURAL,
+  くすみ: MUTED,
   華やか: VIVID,
   ファンタジー: FANTASY,
 }
