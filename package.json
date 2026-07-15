@@ -28,6 +28,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@lucide/svelte": "^1.24.0",
     "clsx": "^2.1.1",
     "colorjs.io": "^0.7.0",
     "mode-watcher": "^1.1.0",

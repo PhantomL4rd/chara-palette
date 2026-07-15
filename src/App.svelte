@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ModeWatcher } from 'mode-watcher'
+  import { Palette } from '@lucide/svelte'
   import SkinUndertoneStep from '$lib/components/steps/SkinUndertoneStep.svelte'
   import SkinLightnessStep from '$lib/components/steps/SkinLightnessStep.svelte'
   import HairThemeStep from '$lib/components/steps/HairThemeStep.svelte'
@@ -26,10 +27,14 @@
 <ModeWatcher />
 
 <div class="flex min-h-screen flex-col bg-background text-foreground">
-  <header class="border-b border-border">
-    <div class="mx-auto max-w-2xl px-6 py-4">
-      <h1 class="text-xl font-semibold">chara-palette</h1>
-      <p class="text-xs text-muted-foreground">キャラクターの髪・肌・目の配色ジェネレータ</p>
+  <header class="mb-8 bg-primary text-primary-foreground">
+    <div class="mx-auto flex h-14 max-w-4xl items-center px-4">
+      <h1 class="flex-1 text-xl font-bold">
+        <a href="/" class="inline-flex items-center gap-2 transition-opacity hover:opacity-80">
+          <Palette class="size-6" />
+          chara-palette
+        </a>
+      </h1>
     </div>
   </header>
 
