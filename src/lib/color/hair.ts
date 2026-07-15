@@ -8,9 +8,9 @@ const THEME_C: Record<HairImpression, number> = {
 }
 
 const THEME_L: Record<HairImpression, number> = {
-  くすみ: 0.55,
-  ナチュラル: 0.55,
-  鮮やか: 0.55,
+  くすみ: 0.4,
+  ナチュラル: 0.42,
+  鮮やか: 0.48,
 }
 
 export function hairCandidates(theme: HairImpression): Oklch[] {
