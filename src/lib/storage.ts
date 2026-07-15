@@ -4,7 +4,6 @@ const KEY = 'chara-palette:v1:saves'
 
 export type SavedPalette = {
   id: string
-  name: string
   createdAt: string
   state: SavedState
 }
@@ -49,10 +48,9 @@ function persist(saves: SavedPalette[]): void {
   localStorage.setItem(KEY, JSON.stringify(saves))
 }
 
-export function addSave(name: string, state: SavedState): SavedPalette {
+export function addSave(state: SavedState): SavedPalette {
   const entry: SavedPalette = {
     id: crypto.randomUUID(),
-    name: name.trim() || '無題',
     createdAt: new Date().toISOString(),
     state,
   }
@@ -63,8 +61,4 @@ export function addSave(name: string, state: SavedState): SavedPalette {
 
 export function removeSave(id: string): void {
   persist(loadSaves().filter((s) => s.id !== id))
-}
-
-export function renameSave(id: string, name: string): void {
-  persist(loadSaves().map((s) => (s.id === id ? { ...s, name: name.trim() || '無題' } : s)))
 }

@@ -29,7 +29,7 @@
   }
 
   function save() {
-    const entry = addSave(`パレット ${saves.length + 1}`, palette.snapshot())
+    const entry = addSave(palette.snapshot())
     saves = [entry, ...saves]
   }
 
@@ -104,8 +104,7 @@
               {/each}
             </div>
             <div class="flex-1 overflow-hidden">
-              <div class="truncate text-sm font-medium">{s.name}</div>
-              <div class="text-[10px] text-muted-foreground">{formatDate(s.createdAt)}</div>
+              <div class="text-xs text-muted-foreground">{formatDate(s.createdAt)}</div>
             </div>
             <button
               type="button"
