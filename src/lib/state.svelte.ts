@@ -10,6 +10,7 @@ import {
   clampToSrgb,
 } from './color'
 import type { EyeStyle, HairImpression, LipFamily, Oklch, SkinUndertone } from './color/types'
+import type { SavedState } from './storage'
 
 export const SECTIONS = [
   { key: 'skin', label: '肌' },
@@ -130,6 +131,44 @@ class PaletteStore {
   gotoSection(sectionKey: SectionKey) {
     const idx = STEPS.findIndex((s) => s.section === sectionKey)
     if (idx >= 0) this.goto(idx)
+  }
+
+  snapshot(): SavedState {
+    return {
+      skinLightness: this.skinLightness,
+      skinUndertone: this.skinUndertone,
+      hairTheme: this.hairTheme,
+      hairPick: this.hairPick,
+      meshEnabled: this.meshEnabled,
+      meshPick: this.meshPick,
+      eyeStyle: this.eyeStyle,
+      eyeLeft: this.eyeLeft,
+      heterochromia: this.heterochromia,
+      eyeRight: this.eyeRight,
+      lipFamily: this.lipFamily,
+      lipPick: this.lipPick,
+      cheekPick: this.cheekPick,
+      eyeshadowPick: this.eyeshadowPick,
+      facepaintPick: this.facepaintPick,
+    }
+  }
+
+  restore(s: SavedState) {
+    this.skinLightness = s.skinLightness
+    this.skinUndertone = s.skinUndertone
+    this.hairTheme = s.hairTheme
+    this.hairPick = s.hairPick
+    this.meshEnabled = s.meshEnabled
+    this.meshPick = s.meshPick
+    this.eyeStyle = s.eyeStyle
+    this.eyeLeft = s.eyeLeft
+    this.heterochromia = s.heterochromia
+    this.eyeRight = s.eyeRight
+    this.lipFamily = s.lipFamily
+    this.lipPick = s.lipPick
+    this.cheekPick = s.cheekPick
+    this.eyeshadowPick = s.eyeshadowPick
+    this.facepaintPick = s.facepaintPick
   }
 }
 
