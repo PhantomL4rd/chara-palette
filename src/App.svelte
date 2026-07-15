@@ -1,10 +1,17 @@
 <script lang="ts">
   import { ModeWatcher } from 'mode-watcher'
-  import SkinStep from '$lib/components/steps/SkinStep.svelte'
-  import HairStep from '$lib/components/steps/HairStep.svelte'
-  import MeshStep from '$lib/components/steps/MeshStep.svelte'
-  import EyeStep from '$lib/components/steps/EyeStep.svelte'
-  import LipStep from '$lib/components/steps/LipStep.svelte'
+  import SkinUndertoneStep from '$lib/components/steps/SkinUndertoneStep.svelte'
+  import SkinLightnessStep from '$lib/components/steps/SkinLightnessStep.svelte'
+  import HairThemeStep from '$lib/components/steps/HairThemeStep.svelte'
+  import HairColorStep from '$lib/components/steps/HairColorStep.svelte'
+  import MeshToggleStep from '$lib/components/steps/MeshToggleStep.svelte'
+  import MeshColorStep from '$lib/components/steps/MeshColorStep.svelte'
+  import EyeStyleStep from '$lib/components/steps/EyeStyleStep.svelte'
+  import EyeLeftStep from '$lib/components/steps/EyeLeftStep.svelte'
+  import HeteroToggleStep from '$lib/components/steps/HeteroToggleStep.svelte'
+  import EyeRightStep from '$lib/components/steps/EyeRightStep.svelte'
+  import LipFamilyStep from '$lib/components/steps/LipFamilyStep.svelte'
+  import LipColorStep from '$lib/components/steps/LipColorStep.svelte'
   import CheekStep from '$lib/components/steps/CheekStep.svelte'
   import EyeshadowStep from '$lib/components/steps/EyeshadowStep.svelte'
   import FacepaintStep from '$lib/components/steps/FacepaintStep.svelte'
@@ -29,21 +36,35 @@
   <Stepper />
 
   <main class="mx-auto w-full max-w-2xl flex-1 px-6 py-8">
-    {#if stepKey === 'skin'}
-      <SkinStep />
-    {:else if stepKey === 'hair'}
-      <HairStep />
-    {:else if stepKey === 'mesh'}
-      <MeshStep />
-    {:else if stepKey === 'eye'}
-      <EyeStep />
-    {:else if stepKey === 'lip'}
-      <LipStep />
-    {:else if stepKey === 'cheek'}
+    {#if stepKey === 'skin-undertone'}
+      <SkinUndertoneStep />
+    {:else if stepKey === 'skin-lightness'}
+      <SkinLightnessStep />
+    {:else if stepKey === 'hair-theme'}
+      <HairThemeStep />
+    {:else if stepKey === 'hair-color'}
+      <HairColorStep />
+    {:else if stepKey === 'mesh-toggle'}
+      <MeshToggleStep />
+    {:else if stepKey === 'mesh-color'}
+      <MeshColorStep />
+    {:else if stepKey === 'eye-style'}
+      <EyeStyleStep />
+    {:else if stepKey === 'eye-left'}
+      <EyeLeftStep />
+    {:else if stepKey === 'hetero-toggle'}
+      <HeteroToggleStep />
+    {:else if stepKey === 'eye-right'}
+      <EyeRightStep />
+    {:else if stepKey === 'lip-family'}
+      <LipFamilyStep />
+    {:else if stepKey === 'lip-color'}
+      <LipColorStep />
+    {:else if stepKey === 'cheek-color'}
       <CheekStep />
-    {:else if stepKey === 'eyeshadow'}
+    {:else if stepKey === 'eyeshadow-color'}
       <EyeshadowStep />
-    {:else if stepKey === 'facepaint'}
+    {:else if stepKey === 'facepaint-color'}
       <FacepaintStep />
     {:else if stepKey === 'result'}
       <ResultStep />

@@ -52,26 +52,33 @@ function normalizeHue(h: number): number {
   return ((h % 360) + 360) % 360
 }
 
-function build(hues: number[], base: { l: number; c: number }, shift: number): Oklch[] {
-  return hues.map((h) => clampToSrgb({ l: base.l, c: base.c, h: normalizeHue(h + shift) }))
+function build(
+  hues: number[],
+  base: { l: number; c: number },
+  shift: number,
+  vividness: number,
+): Oklch[] {
+  return hues.map((h) =>
+    clampToSrgb({ l: base.l, c: Math.min(base.c * vividness, 0.3), h: normalizeHue(h + shift) }),
+  )
 }
 
-export function lipCandidates(undertone: SkinUndertone, family: LipFamily): Oklch[] {
+export function lipCandidates(undertone: SkinUndertone, family: LipFamily, vividness = 1): Oklch[] {
   const profile = LIP_PROFILES[family]
   const shift = UNDERTONE_HUE_SHIFT[undertone]
-  return build(profile.baseHues, { l: profile.l, c: profile.c }, shift)
+  return build(profile.baseHues, { l: profile.l, c: profile.c }, shift, vividness)
 }
 
-export function cheekCandidates(undertone: SkinUndertone): Oklch[] {
-  return build(CHEEK_HUES[undertone], CHEEK, 0)
+export function cheekCandidates(undertone: SkinUndertone, vividness = 1): Oklch[] {
+  return build(CHEEK_HUES[undertone], CHEEK, 0, vividness)
 }
 
-export function eyeshadowCandidates(undertone: SkinUndertone): Oklch[] {
-  return build(EYESHADOW_HUES[undertone], EYESHADOW, 0)
+export function eyeshadowCandidates(undertone: SkinUndertone, vividness = 1): Oklch[] {
+  return build(EYESHADOW_HUES[undertone], EYESHADOW, 0, vividness)
 }
 
-export function facepaintCandidates(undertone: SkinUndertone): Oklch[] {
-  return build(FACEPAINT_HUES[undertone], FACEPAINT, 0)
+export function facepaintCandidates(undertone: SkinUndertone, vividness = 1): Oklch[] {
+  return build(FACEPAINT_HUES[undertone], FACEPAINT, 0, vividness)
 }
 
 export const LIP_FAMILIES: readonly LipFamily[] = [

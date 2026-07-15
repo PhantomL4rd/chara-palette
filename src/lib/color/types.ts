@@ -4,16 +4,10 @@ export type Oklch = {
   h: number
 }
 
-export type SkinImpression = '明るい' | '標準' | '健康的' | '日焼け' | '焦げ'
 export type SkinUndertone = '黄み' | '赤み' | 'ニュートラル' | '青み'
 export type HairImpression = 'くすみ' | 'ナチュラル' | '鮮やか'
 export type EyeStyle = '自然' | '華やか' | 'ファンタジー'
 export type LipFamily = '赤' | 'コーラル' | 'ピンク' | 'ベリー' | 'ブラウン' | 'ヌーディー'
-
-export type SkinInput = {
-  impression: SkinImpression
-  undertone: SkinUndertone
-}
 
 export type PaletteState = {
   skin: Oklch
