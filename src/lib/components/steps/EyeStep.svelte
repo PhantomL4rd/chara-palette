@@ -3,29 +3,33 @@
   import { palette } from '$lib/state.svelte'
   import CandidateGrid from '../CandidateGrid.svelte'
   import FineTuner from '../FineTuner.svelte'
+  import StepShell from '../StepShell.svelte'
 
   const relations: EyeRelation[] = ['髪と同じ', '少し鮮やか', 'コントラスト強め']
 </script>
 
-<section class="space-y-4">
-  <h2 class="text-lg font-semibold">Step 4. 目</h2>
-
-  {#if !palette.hairPick}
-    <p class="text-sm text-muted-foreground">先に髪の色を選んでくださいませ。</p>
-  {:else}
-    <div class="flex gap-2">
-      {#each relations as rel (rel)}
-        <button
-          type="button"
-          onclick={() => (palette.eyeRelation = rel)}
-          class="rounded-md border border-border px-3 py-1.5 text-sm transition"
-          class:bg-primary={palette.eyeRelation === rel}
-          class:text-primary-foreground={palette.eyeRelation === rel}
-          class:bg-secondary={palette.eyeRelation !== rel}
-        >
-          {rel}
-        </button>
-      {/each}
+<StepShell
+  title="目の色"
+  subtitle="髪との関係性を選び、色を選ぶ"
+  canGoNext={palette.eyeLeft !== null && (!palette.heterochromia || palette.eyeRight !== null)}
+>
+  <div class="space-y-6">
+    <div>
+      <div class="mb-2 text-xs text-muted-foreground">髪との関係</div>
+      <div class="flex gap-2">
+        {#each relations as rel (rel)}
+          <button
+            type="button"
+            onclick={() => (palette.eyeRelation = rel)}
+            class="rounded-md border border-border px-3 py-1.5 text-sm transition"
+            class:bg-primary={palette.eyeRelation === rel}
+            class:text-primary-foreground={palette.eyeRelation === rel}
+            class:bg-secondary={palette.eyeRelation !== rel}
+          >
+            {rel}
+          </button>
+        {/each}
+      </div>
     </div>
 
     <div>
@@ -38,7 +42,10 @@
     </div>
 
     {#if palette.eyeLeft}
-      <FineTuner value={palette.eyeLeft} onchange={(c) => palette.updateColor('eyeLeft', c)} />
+      <div>
+        <div class="mb-2 text-xs text-muted-foreground">微調整</div>
+        <FineTuner value={palette.eyeLeft} onchange={(c) => palette.updateColor('eyeLeft', c)} />
+      </div>
     {/if}
 
     <label class="flex items-center gap-2 text-sm">
@@ -63,11 +70,14 @@
         />
       </div>
       {#if palette.eyeRight}
-        <FineTuner
-          value={palette.eyeRight}
-          onchange={(c) => palette.updateColor('eyeRight', c)}
-        />
+        <div>
+          <div class="mb-2 text-xs text-muted-foreground">右目 微調整</div>
+          <FineTuner
+            value={palette.eyeRight}
+            onchange={(c) => palette.updateColor('eyeRight', c)}
+          />
+        </div>
       {/if}
     {/if}
-  {/if}
-</section>
+  </div>
+</StepShell>

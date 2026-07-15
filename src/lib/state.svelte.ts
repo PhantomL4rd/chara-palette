@@ -20,7 +20,23 @@ import type {
 
 export type MakeupSlot = 'lip' | 'cheek' | 'eyeshadow' | 'facepaint'
 
+export const STEPS = [
+  { key: 'skin', label: '肌' },
+  { key: 'hair', label: '髪' },
+  { key: 'mesh', label: 'メッシュ' },
+  { key: 'eye', label: '目' },
+  { key: 'lip', label: 'リップ' },
+  { key: 'cheek', label: 'チーク' },
+  { key: 'eyeshadow', label: 'アイシャドウ' },
+  { key: 'facepaint', label: 'フェイスペイント' },
+  { key: 'result', label: '完成' },
+] as const
+
+export type StepKey = (typeof STEPS)[number]['key']
+
 class PaletteStore {
+  step: number = $state(0)
+
   skinImpression: SkinImpression = $state('標準')
   skinUndertone: SkinUndertone = $state('ニュートラル')
 
@@ -41,10 +57,14 @@ class PaletteStore {
   eyeshadowPick: Oklch | null = $state(null)
   facepaintPick: Oklch | null = $state(null)
 
-  skin: Oklch = $derived(skinToOklch({ impression: this.skinImpression, undertone: this.skinUndertone }))
+  skin: Oklch = $derived(
+    skinToOklch({ impression: this.skinImpression, undertone: this.skinUndertone }),
+  )
   hairChoices: Oklch[] = $derived(hairCandidates(this.hairTheme))
   meshChoices: Oklch[] = $derived(this.hairPick ? meshCandidates(this.hairPick) : [])
-  eyeChoices: Oklch[] = $derived(this.hairPick ? eyeCandidates(this.hairPick, this.eyeRelation) : [])
+  eyeChoices: Oklch[] = $derived(
+    this.hairPick ? eyeCandidates(this.hairPick, this.eyeRelation) : [],
+  )
   lipChoices: Oklch[] = $derived(lipCandidates(this.skinUndertone, this.lipFamily))
   cheekChoices: Oklch[] = $derived(cheekCandidates(this.skinUndertone))
   eyeshadowChoices: Oklch[] = $derived(eyeshadowCandidates(this.skinUndertone))
@@ -57,8 +77,31 @@ class PaletteStore {
     this.eyeRight = null
   }
 
-  updateColor(field: 'hairPick' | 'meshPick' | 'eyeLeft' | 'eyeRight' | 'lipPick' | 'cheekPick' | 'eyeshadowPick' | 'facepaintPick', color: Oklch) {
+  updateColor(
+    field:
+      | 'hairPick'
+      | 'meshPick'
+      | 'eyeLeft'
+      | 'eyeRight'
+      | 'lipPick'
+      | 'cheekPick'
+      | 'eyeshadowPick'
+      | 'facepaintPick',
+    color: Oklch,
+  ) {
     this[field] = clampToSrgb(color)
+  }
+
+  next() {
+    if (this.step < STEPS.length - 1) this.step += 1
+  }
+
+  back() {
+    if (this.step > 0) this.step -= 1
+  }
+
+  goto(index: number) {
+    if (index >= 0 && index < STEPS.length) this.step = index
   }
 }
 

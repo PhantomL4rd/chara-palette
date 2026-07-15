@@ -2,11 +2,16 @@
   import { palette } from '$lib/state.svelte'
   import CandidateGrid from '../CandidateGrid.svelte'
   import FineTuner from '../FineTuner.svelte'
+  import StepShell from '../StepShell.svelte'
 </script>
 
-<section class="space-y-4">
-  <div class="flex items-center justify-between">
-    <h2 class="text-lg font-semibold">Step 3. メッシュ</h2>
+<StepShell
+  title="メッシュ"
+  subtitle="使わない場合はスキップ"
+  canSkip={!palette.meshEnabled || palette.meshPick === null}
+  canGoNext={!palette.meshEnabled || palette.meshPick !== null}
+>
+  <div class="space-y-6">
     <label class="flex items-center gap-2 text-sm">
       <input
         type="checkbox"
@@ -16,20 +21,28 @@
           if (!palette.meshEnabled) palette.meshPick = null
         }}
       />
-      使う
+      メッシュを使う
     </label>
-  </div>
 
-  {#if !palette.hairPick}
-    <p class="text-sm text-muted-foreground">先に髪の色を選んでくださいませ。</p>
-  {:else if palette.meshEnabled}
-    <CandidateGrid
-      candidates={palette.meshChoices}
-      selected={palette.meshPick}
-      onpick={(c) => (palette.meshPick = c)}
-    />
-    {#if palette.meshPick}
-      <FineTuner value={palette.meshPick} onchange={(c) => palette.updateColor('meshPick', c)} />
+    {#if palette.meshEnabled}
+      <div>
+        <div class="mb-2 text-xs text-muted-foreground">候補（6色）</div>
+        <CandidateGrid
+          candidates={palette.meshChoices}
+          selected={palette.meshPick}
+          onpick={(c) => (palette.meshPick = c)}
+        />
+      </div>
+
+      {#if palette.meshPick}
+        <div>
+          <div class="mb-2 text-xs text-muted-foreground">微調整</div>
+          <FineTuner
+            value={palette.meshPick}
+            onchange={(c) => palette.updateColor('meshPick', c)}
+          />
+        </div>
+      {/if}
     {/if}
-  {/if}
-</section>
+  </div>
+</StepShell>
