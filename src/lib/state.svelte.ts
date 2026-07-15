@@ -21,15 +21,15 @@ import type {
 export type MakeupSlot = 'lip' | 'cheek' | 'eyeshadow' | 'facepaint'
 
 export const STEPS = [
-  { key: 'skin', label: '肌' },
-  { key: 'hair', label: '髪' },
-  { key: 'mesh', label: 'メッシュ' },
-  { key: 'eye', label: '目' },
-  { key: 'lip', label: 'リップ' },
-  { key: 'cheek', label: 'チーク' },
-  { key: 'eyeshadow', label: 'アイシャドウ' },
-  { key: 'facepaint', label: 'フェイスペイント' },
-  { key: 'result', label: '完成' },
+  { key: 'skin', label: '肌', shortLabel: '肌' },
+  { key: 'hair', label: '髪', shortLabel: '髪' },
+  { key: 'mesh', label: 'メッシュ', shortLabel: 'メッシュ' },
+  { key: 'eye', label: '目', shortLabel: '目' },
+  { key: 'lip', label: 'リップ', shortLabel: 'リップ' },
+  { key: 'cheek', label: 'チーク', shortLabel: 'チーク' },
+  { key: 'eyeshadow', label: 'アイシャドウ', shortLabel: 'シャドウ' },
+  { key: 'facepaint', label: 'フェイスペイント', shortLabel: 'ペイント' },
+  { key: 'result', label: '完成', shortLabel: '完成' },
 ] as const
 
 export type StepKey = (typeof STEPS)[number]['key']

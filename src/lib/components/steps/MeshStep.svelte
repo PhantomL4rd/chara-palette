@@ -26,7 +26,7 @@
 
     {#if palette.meshEnabled}
       <div>
-        <div class="mb-2 text-xs text-muted-foreground">候補（6色）</div>
+        <div class="mb-2 text-xs text-muted-foreground">候補（12色：同系色＋アクセント）</div>
         <CandidateGrid
           candidates={palette.meshChoices}
           selected={palette.meshPick}

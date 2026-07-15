@@ -24,13 +24,7 @@
   const isLast = $derived(palette.step === STEPS.length - 1)
 </script>
 
-<div class="flex min-h-[calc(100vh-8rem)] flex-col">
-  <div class="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
-    <span>ステップ {palette.step + 1} / {STEPS.length}</span>
-    <span class="text-border">·</span>
-    <span>{title}</span>
-  </div>
-
+<div class="flex min-h-[calc(100vh-12rem)] flex-col">
   <div class="mb-6">
     <h2 class="text-2xl font-semibold">{title}</h2>
     {#if subtitle}

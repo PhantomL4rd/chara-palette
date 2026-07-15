@@ -20,13 +20,20 @@ export function hairCandidates(theme: HairImpression): Oklch[] {
 }
 
 export function meshCandidates(hair: Oklch): Oklch[] {
-  const variants: Array<Pick<Oklch, 'l' | 'c'>> = [
-    { l: 0.35, c: hair.c },
-    { l: 0.45, c: hair.c },
-    { l: 0.7, c: hair.c },
-    { l: 0.8, c: hair.c * 0.7 },
-    { l: hair.l, c: Math.min(hair.c + 0.08, 0.3) },
-    { l: hair.l, c: Math.max(hair.c - 0.04, 0.02) },
+  const normH = (dh: number) => (hair.h + dh + 360) % 360
+  const variants: Oklch[] = [
+    { l: 0.35, c: hair.c, h: hair.h },
+    { l: 0.75, c: hair.c * 0.8, h: hair.h },
+    { l: hair.l, c: Math.min(hair.c + 0.1, 0.28), h: hair.h },
+    { l: hair.l, c: Math.min(hair.c + 0.05, 0.22), h: normH(30) },
+    { l: hair.l, c: Math.min(hair.c + 0.05, 0.22), h: normH(-30) },
+    { l: 0.55, c: 0.2, h: normH(60) },
+    { l: 0.55, c: 0.2, h: normH(-60) },
+    { l: 0.55, c: 0.22, h: normH(180) },
+    { l: 0.7, c: 0.15, h: normH(180) },
+    { l: 0.55, c: 0.2, h: normH(150) },
+    { l: 0.85, c: 0.03, h: hair.h },
+    { l: 0.25, c: 0.03, h: hair.h },
   ]
-  return variants.map((v) => clampToSrgb({ ...v, h: hair.h }))
+  return variants.map((v) => clampToSrgb(v))
 }
