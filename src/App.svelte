@@ -32,7 +32,7 @@
       <h1 class="flex-1 text-xl font-bold">
         <a href="/" class="inline-flex items-center gap-2 transition-opacity hover:opacity-80">
           <Palette class="size-6" />
-          chara-palette
+          キャラクターパレット
         </a>
       </h1>
     </div>
