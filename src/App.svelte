@@ -27,11 +27,11 @@
 <ModeWatcher />
 
 <div class="flex min-h-screen flex-col bg-background text-foreground">
-  <header class="mb-8 bg-primary text-primary-foreground">
-    <div class="mx-auto flex h-14 max-w-4xl items-center px-4">
-      <h1 class="flex-1 text-xl font-bold">
+  <header class="border-b border-border bg-background">
+    <div class="mx-auto flex h-12 max-w-4xl items-center px-4">
+      <h1 class="flex-1 text-base font-semibold">
         <a href="/" class="inline-flex items-center gap-2 transition-opacity hover:opacity-80">
-          <Palette class="size-6" />
+          <Palette class="size-5" />
           キャラクターパレット
         </a>
       </h1>
