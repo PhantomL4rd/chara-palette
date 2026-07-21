@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ModeWatcher } from 'mode-watcher'
-  import { Palette } from '@lucide/svelte'
+  import { SlidersHorizontal } from '@lucide/svelte'
   import SkinUndertoneStep from '$lib/components/steps/SkinUndertoneStep.svelte'
   import SkinLightnessStep from '$lib/components/steps/SkinLightnessStep.svelte'
   import HairThemeStep from '$lib/components/steps/HairThemeStep.svelte'
@@ -31,7 +31,7 @@
     <div class="mx-auto flex h-12 max-w-4xl items-center px-4">
       <h1 class="flex-1 text-base font-semibold">
         <a href="/" class="inline-flex items-center gap-2 transition-opacity hover:opacity-80">
-          <Palette class="size-5" />
+          <SlidersHorizontal class="size-5" />
           キャラクターパレット
         </a>
       </h1>
