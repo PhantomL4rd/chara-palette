@@ -43,28 +43,47 @@ export const STEPS = [
 
 export type StepKey = (typeof STEPS)[number]['key']
 
+const INITIAL_STATE: SavedState = {
+  skinLightness: 0.8,
+  skinUndertone: 'ニュートラル',
+  hairTheme: 'ナチュラル',
+  hairPick: null,
+  meshEnabled: false,
+  meshPick: null,
+  eyeStyle: '自然',
+  eyeLeft: null,
+  heterochromia: false,
+  eyeRight: null,
+  lipFamily: '赤',
+  lipPick: null,
+  cheekPick: null,
+  eyeshadowPick: null,
+  facepaintPick: null,
+}
+
 class PaletteStore {
+  view: 'home' | 'wizard' = $state('home')
   step: number = $state(0)
 
-  skinLightness: number = $state(0.8)
-  skinUndertone: SkinUndertone = $state('ニュートラル')
+  skinLightness: number = $state(INITIAL_STATE.skinLightness)
+  skinUndertone: SkinUndertone = $state(INITIAL_STATE.skinUndertone)
 
-  hairTheme: HairImpression = $state('ナチュラル')
-  hairPick: Oklch | null = $state(null)
+  hairTheme: HairImpression = $state(INITIAL_STATE.hairTheme)
+  hairPick: Oklch | null = $state(INITIAL_STATE.hairPick)
 
-  meshEnabled: boolean = $state(false)
-  meshPick: Oklch | null = $state(null)
+  meshEnabled: boolean = $state(INITIAL_STATE.meshEnabled)
+  meshPick: Oklch | null = $state(INITIAL_STATE.meshPick)
 
-  eyeStyle: EyeStyle = $state('自然')
-  eyeLeft: Oklch | null = $state(null)
-  heterochromia: boolean = $state(false)
-  eyeRight: Oklch | null = $state(null)
+  eyeStyle: EyeStyle = $state(INITIAL_STATE.eyeStyle)
+  eyeLeft: Oklch | null = $state(INITIAL_STATE.eyeLeft)
+  heterochromia: boolean = $state(INITIAL_STATE.heterochromia)
+  eyeRight: Oklch | null = $state(INITIAL_STATE.eyeRight)
 
-  lipFamily: LipFamily = $state('赤')
-  lipPick: Oklch | null = $state(null)
-  cheekPick: Oklch | null = $state(null)
-  eyeshadowPick: Oklch | null = $state(null)
-  facepaintPick: Oklch | null = $state(null)
+  lipFamily: LipFamily = $state(INITIAL_STATE.lipFamily)
+  lipPick: Oklch | null = $state(INITIAL_STATE.lipPick)
+  cheekPick: Oklch | null = $state(INITIAL_STATE.cheekPick)
+  eyeshadowPick: Oklch | null = $state(INITIAL_STATE.eyeshadowPick)
+  facepaintPick: Oklch | null = $state(INITIAL_STATE.facepaintPick)
 
   skin: Oklch = $derived(
     skinToOklch({ lightness: this.skinLightness, undertone: this.skinUndertone }),
@@ -169,6 +188,11 @@ class PaletteStore {
     this.cheekPick = s.cheekPick
     this.eyeshadowPick = s.eyeshadowPick
     this.facepaintPick = s.facepaintPick
+  }
+
+  reset() {
+    this.restore(INITIAL_STATE)
+    this.step = 0
   }
 }
 
