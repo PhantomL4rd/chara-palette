@@ -1,12 +1,8 @@
 <script lang="ts">
-  import { skinToOklch, toHex } from '$lib/color'
+  import { toHex } from '$lib/color'
   import { SKIN_L_MAX, SKIN_L_MIN, SKIN_PRESETS } from '$lib/color/skin'
   import { palette } from '$lib/state.svelte'
   import StepShell from '../StepShell.svelte'
-
-  const preview = $derived(
-    toHex(skinToOklch({ lightness: palette.skinLightness, undertone: palette.skinUndertone })),
-  )
 
   const nearest = $derived(
     SKIN_PRESETS.reduce((prev, cur) =>
@@ -17,12 +13,12 @@
   )
 </script>
 
-<StepShell title="肌の明るさ" subtitle="スライダーで焦げ具合を調整">
+<StepShell title="肌の明るさ" subtitle="スライダーで肌の明るさを調整してください">
   <div class="space-y-6">
     <div class="flex items-center gap-4 rounded-xl border border-border bg-card p-5">
       <span
         class="h-20 w-20 shrink-0 rounded-md border border-border"
-        style:background-color={preview}
+        style:background-color={toHex(palette.skin)}
       ></span>
       <div class="flex flex-col">
         <span class="text-lg font-medium">{nearest.label}</span>
@@ -39,6 +35,7 @@
         min={SKIN_L_MIN}
         max={SKIN_L_MAX}
         step="0.01"
+        aria-label="肌の明るさ"
         bind:value={palette.skinLightness}
         class="w-full"
       />

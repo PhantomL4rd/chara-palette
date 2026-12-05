@@ -12,6 +12,7 @@ export type ColorField = 'hairPick' | 'meshPick' | 'eyeLeft' | 'eyeRight'
 
 export type SavedState = {
   anchors?: Partial<Record<ColorField, Oklch>>
+  customSkin?: Oklch | null
   skinLightness: number
   skinUndertone: SkinUndertone
   hairTheme: HairImpression | null

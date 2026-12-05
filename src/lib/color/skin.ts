@@ -1,3 +1,4 @@
+import { fromHex } from './oklch'
 import type { Oklch, SkinUndertone } from './types'
 
 const ANCHORS: Record<SkinUndertone, { light: Oklch; dark: Oklch }> = {
@@ -32,4 +33,9 @@ export function skinToOklch({ lightness, undertone }: SkinInput): Oklch {
     c: dark.c + (light.c - dark.c) * t,
     h: dark.h + (light.h - dark.h) * t,
   }
+}
+
+export function parseSkinHex(value: string): Oklch | null {
+  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim())
+  return match ? fromHex('#' + match[1]) : null
 }

@@ -53,6 +53,7 @@ class PaletteStore {
   view: 'home' | 'wizard' = $state('home')
   step: number = $state(0)
 
+  customSkin: Oklch | null = $state(null)
   skinLightness: number = $state(INITIAL_STATE.skinLightness)
   skinUndertone: SkinUndertone = $state(INITIAL_STATE.skinUndertone)
 
@@ -68,7 +69,7 @@ class PaletteStore {
   eyeRight: Oklch | null = $state(INITIAL_STATE.eyeRight)
 
   skin: Oklch = $derived(
-    skinToOklch({ lightness: this.skinLightness, undertone: this.skinUndertone }),
+    this.customSkin ?? skinToOklch({ lightness: this.skinLightness, undertone: this.skinUndertone }),
   )
   hairTheme = $derived(effectiveHairTheme(this.eyeStyle, this.hairOverride))
   hairChoices: Oklch[] = $derived(hairCandidates(this.hairTheme))
@@ -102,6 +103,7 @@ class PaletteStore {
   }
 
   shouldSkip(key: StepKey): boolean {
+    if (key === 'skin-lightness' && this.customSkin) return true
     if (key === 'mesh-color' && !this.meshEnabled) return true
     if (key === 'eye-right' && !this.heterochromia) return true
     return false
@@ -133,6 +135,7 @@ class PaletteStore {
   snapshot(): SavedState {
     return {
       anchors: { ...this.anchors },
+      customSkin: this.customSkin,
       skinLightness: this.skinLightness,
       skinUndertone: this.skinUndertone,
       hairTheme: this.hairOverride,
@@ -148,6 +151,7 @@ class PaletteStore {
 
   restore(s: SavedState) {
     this.anchors = { ...s.anchors }
+    this.customSkin = s.customSkin ?? null
     this.skinLightness = s.skinLightness
     this.skinUndertone = s.skinUndertone
     this.hairOverride = s.hairTheme

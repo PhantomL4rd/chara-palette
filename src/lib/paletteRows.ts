@@ -6,7 +6,12 @@ export function paletteRows(state: SavedState) {
   function add(label: string, color: Oklch | null, flex: number) {
     if (color) rows.push({ label, hex: toHex(color), flex })
   }
-  add('肌', skinToOklch({ lightness: state.skinLightness, undertone: state.skinUndertone }), 60)
+  add(
+    '肌',
+    state.customSkin ??
+      skinToOklch({ lightness: state.skinLightness, undertone: state.skinUndertone }),
+    60,
+  )
   add('髪', state.hairPick, 30)
   if (state.meshEnabled) add('メッシュ', state.meshPick, 5)
   add(state.heterochromia ? '瞳（左）' : '瞳', state.eyeLeft, 3)

@@ -1,3 +1,4 @@
+import { parseSkinHex } from '../src/lib/color/skin'
 import { eyeImpressions, effectiveHairTheme, hairCandidates, type EyeStyle } from '../src/lib/color'
 import { test, expect } from 'bun:test'
 import { eyeSuggestions, skinToOklch, skinSuggestions, toHex, hexToHsb } from '../src/lib/color'
@@ -117,4 +118,12 @@ test('hair can follow all five eye impressions or use a saved override', () => {
   }
   expect(effectiveHairTheme('ファンタジー', null)).toBe('パステル')
   expect(effectiveHairTheme('ディープ', null)).toBe('ディープ')
+})
+
+test('肌色のHEXは前後の空白と任意の#を受け付け、3桁または6桁に限定する', () => {
+  expect(parseSkinHex('  fAc  ')).toEqual(parseSkinHex('#ffaacc'))
+  expect(toHex(parseSkinHex(' e8B49A ')!)).toBe('#E8B49A')
+  for (const value of ['', '#12', 'red', '#abcd', '12345678']) {
+    expect(parseSkinHex(value)).toBeNull()
+  }
 })
