@@ -50,7 +50,7 @@
     </div>
     <h2 class="text-2xl font-semibold">キャラクターパレット</h2>
     <p class="mt-1 text-sm text-muted-foreground">
-      FF14のキャラクターの肌・髪・瞳に使いたい色を選べます
+      肌・瞳・髪の色を選んで、キャラクターの配色を試せます
     </p>
   </div>
 
