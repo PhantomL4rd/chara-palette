@@ -1,23 +1,8 @@
 <script lang="ts">
-  import { toHex } from '$lib/color'
-  import type { Oklch } from '$lib/color/types'
+  import { hexToHsb } from '$lib/color'
   import { palette } from '$lib/state.svelte'
   import { addSave } from '$lib/storage'
   import StepShell from '../StepShell.svelte'
-
-  type Row = { label: string; color: Oklch | null }
-
-  const rows = $derived<Row[]>([
-    { label: '肌', color: palette.skin },
-    { label: '髪', color: palette.hairPick },
-    { label: 'メッシュ', color: palette.meshPick },
-    { label: '目（左）', color: palette.eyeLeft },
-    { label: '目（右）', color: palette.eyeRight },
-    { label: 'リップ', color: palette.lipPick },
-    { label: 'チーク', color: palette.cheekPick },
-    { label: 'アイシャドウ', color: palette.eyeshadowPick },
-    { label: 'フェイスペイント', color: palette.facepaintPick },
-  ])
 
   let copied = $state<string | null>(null)
   let saved = $state(false)
@@ -35,29 +20,32 @@
   }
 </script>
 
-<StepShell title="完成" subtitle="HEXをコピーしてゲームに入力">
+<StepShell
+  title="完成"
+  subtitle="色は目安です。ゲーム内では、一部の色を設定できない場合があります。"
+>
   <div class="space-y-2">
-    {#each rows as row (row.label)}
-      {#if row.color}
-        {@const hex = toHex(row.color)}
-        <div class="flex items-center gap-3 rounded-md border border-border bg-card p-3">
-          <span
-            class="h-10 w-10 shrink-0 rounded-md border border-border"
-            style:background-color={hex}
-          ></span>
-          <div class="flex-1">
-            <div class="text-sm font-medium">{row.label}</div>
-            <code class="text-xs text-muted-foreground">{hex}</code>
-          </div>
-          <button
-            type="button"
-            onclick={() => copy(row.label, hex)}
-            class="rounded-md border border-border bg-secondary px-3 py-1.5 text-xs text-secondary-foreground hover:bg-accent"
-          >
-            {copied === row.label ? 'コピー済み' : 'コピー'}
-          </button>
+    {#each palette.rows as row (row.label)}
+      {@const hex = row.hex}
+      {@const [h, s, b] = hexToHsb(hex)}
+      <div class="flex items-center gap-3 rounded-md border border-border bg-card p-3">
+        <span
+          class="forced-color-adjust-none h-10 w-10 shrink-0 rounded-md border border-border"
+          style:background-color={hex}
+        ></span>
+        <div class="flex-1">
+          <div class="text-sm font-medium">{row.label}</div>
+          <div class="text-sm tabular-nums">HSB {h}° / {s}% / {b}%</div>
+          <code class="text-xs text-muted-foreground">{hex}</code>
         </div>
-      {/if}
+        <button
+          type="button"
+          onclick={() => copy(row.label, hex)}
+          class="rounded-md border border-border bg-secondary px-3 py-1.5 text-xs text-secondary-foreground hover:bg-accent"
+        >
+          {copied === row.label ? 'コピー済み' : 'HEXコピー'}
+        </button>
+      </div>
     {/each}
   </div>
 

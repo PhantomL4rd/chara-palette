@@ -1,4 +1,4 @@
-import { clampToSrgb } from './oklch'
+import { clampToSrgb, toHex } from './oklch'
 import type { HairImpression, Oklch } from './types'
 
 const NATURAL_HAIR: Oklch[] = [
@@ -50,6 +50,8 @@ const HAIR_PALETTES: Record<HairImpression, Oklch[]> = {
   くすみ: MUTED_HAIR,
   ナチュラル: NATURAL_HAIR,
   鮮やか: VIVID_HAIR,
+  パステル: VIVID_HAIR.map(({ l, h }) => ({ l: 0.8 + l * 0.12, c: 0.065, h })),
+  ディープ: VIVID_HAIR.map(({ l, h }) => ({ l: 0.2 + l * 0.23, c: 0.12, h })),
 }
 
 export function hairCandidates(theme: HairImpression): Oklch[] {
@@ -72,5 +74,16 @@ export function meshCandidates(hair: Oklch): Oklch[] {
     { l: 0.85, c: 0.03, h: hair.h },
     { l: 0.25, c: 0.03, h: hair.h },
   ]
-  return variants.map((v) => clampToSrgb(v))
+  const accents = Array.from({ length: 18 }, (_, i) => ({
+    l: 0.72 - hair.l * 0.2,
+    c: 0.12 + hair.c * 0.25,
+    h: normH(10 + i * 20),
+  }))
+  const distinct = new Map<string, Oklch>()
+  for (const candidate of [...variants, ...accents]) {
+    const color = clampToSrgb(candidate)
+    const hex = toHex(color)
+    if (!distinct.has(hex)) distinct.set(hex, color)
+  }
+  return [...distinct.values()]
 }

@@ -3,7 +3,6 @@
   import { SlidersHorizontal } from '@lucide/svelte'
   import SkinUndertoneStep from '$lib/components/steps/SkinUndertoneStep.svelte'
   import SkinLightnessStep from '$lib/components/steps/SkinLightnessStep.svelte'
-  import HairThemeStep from '$lib/components/steps/HairThemeStep.svelte'
   import HairColorStep from '$lib/components/steps/HairColorStep.svelte'
   import MeshToggleStep from '$lib/components/steps/MeshToggleStep.svelte'
   import MeshColorStep from '$lib/components/steps/MeshColorStep.svelte'
@@ -11,20 +10,24 @@
   import EyeLeftStep from '$lib/components/steps/EyeLeftStep.svelte'
   import HeteroToggleStep from '$lib/components/steps/HeteroToggleStep.svelte'
   import EyeRightStep from '$lib/components/steps/EyeRightStep.svelte'
-  import LipFamilyStep from '$lib/components/steps/LipFamilyStep.svelte'
-  import LipColorStep from '$lib/components/steps/LipColorStep.svelte'
-  import CheekStep from '$lib/components/steps/CheekStep.svelte'
-  import EyeshadowStep from '$lib/components/steps/EyeshadowStep.svelte'
-  import FacepaintStep from '$lib/components/steps/FacepaintStep.svelte'
   import ResultStep from '$lib/components/steps/ResultStep.svelte'
   import PaletteBar from '$lib/components/PaletteBar.svelte'
+  import SideDrawer from '$lib/components/SideDrawer.svelte'
   import Stepper from '$lib/components/Stepper.svelte'
+  import AboutView from '$lib/components/AboutView.svelte'
   import HomeView from '$lib/components/HomeView.svelte'
   import { palette, STEPS } from '$lib/state.svelte'
+
+  let about = $state(window.location.hash === '#about')
+  function goHome() {
+    palette.view = 'home'
+    if (about) window.location.hash = ''
+  }
 
   const stepKey = $derived(STEPS[palette.step].key)
 </script>
 
+<svelte:window onhashchange={() => (about = window.location.hash === '#about')} />
 <ModeWatcher />
 
 <div class="flex min-h-screen flex-col bg-background text-foreground">
@@ -33,17 +36,20 @@
       <h1 class="flex-1 text-base font-semibold">
         <button
           type="button"
-          onclick={() => (palette.view = 'home')}
+          onclick={goHome}
           class="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
         >
           <SlidersHorizontal class="size-5" />
           キャラクターパレット
         </button>
       </h1>
+      <SideDrawer />
     </div>
   </header>
 
-  {#if palette.view === 'home'}
+  {#if about}
+    <AboutView />
+  {:else if palette.view === 'home'}
     <HomeView />
   {:else}
     <Stepper />
@@ -53,8 +59,6 @@
         <SkinUndertoneStep />
       {:else if stepKey === 'skin-lightness'}
         <SkinLightnessStep />
-      {:else if stepKey === 'hair-theme'}
-        <HairThemeStep />
       {:else if stepKey === 'hair-color'}
         <HairColorStep />
       {:else if stepKey === 'mesh-toggle'}
@@ -69,16 +73,6 @@
         <HeteroToggleStep />
       {:else if stepKey === 'eye-right'}
         <EyeRightStep />
-      {:else if stepKey === 'lip-family'}
-        <LipFamilyStep />
-      {:else if stepKey === 'lip-color'}
-        <LipColorStep />
-      {:else if stepKey === 'cheek-color'}
-        <CheekStep />
-      {:else if stepKey === 'eyeshadow-color'}
-        <EyeshadowStep />
-      {:else if stepKey === 'facepaint-color'}
-        <FacepaintStep />
       {:else if stepKey === 'result'}
         <ResultStep />
       {/if}

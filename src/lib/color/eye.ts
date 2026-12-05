@@ -66,6 +66,7 @@ const PALETTES: Record<EyeStyle, Oklch[]> = {
   くすみ: MUTED,
   華やか: VIVID,
   ファンタジー: FANTASY,
+  ディープ: NATURAL.map((color) => ({ ...color, l: color.l * 0.7 })),
 }
 
 export function eyeCandidates(style: EyeStyle): Oklch[] {

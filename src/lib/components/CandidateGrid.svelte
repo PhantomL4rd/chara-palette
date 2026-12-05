@@ -20,6 +20,11 @@
 
 <div class="grid gap-2" style:grid-template-columns={`repeat(${columns}, minmax(0, 1fr))`}>
   {#each candidates as color, i (i)}
-    <Swatch {color} selected={isSame(color, selected)} onclick={() => onpick(color)} />
+    <Swatch
+      description={`候補 ${i + 1}（明るさ ${color.l.toFixed(2)}、彩度 ${color.c.toFixed(2)}、色相 ${Math.round(color.h)}°）`}
+      {color}
+      selected={isSame(color, selected)}
+      onclick={() => onpick(color)}
+    />
   {/each}
 </div>

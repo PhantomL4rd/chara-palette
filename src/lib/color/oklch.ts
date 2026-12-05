@@ -49,3 +49,8 @@ export function maxChromaForLh(l: number, h: number): number {
   }
   return lo
 }
+
+export function hexToHsb(hex: string): [number, number, number] {
+  const [h, s, b] = new Color(hex).to('hsv').coords
+  return [Math.round(h || 0) % 360, Math.round(s ?? 0), Math.round(b ?? 0)]
+}

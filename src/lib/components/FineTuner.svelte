@@ -1,21 +1,23 @@
 <script lang="ts">
-  import { maxChromaForLh, toHex } from '$lib/color'
+  import { toHex } from '$lib/color'
   import type { Oklch } from '$lib/color/types'
 
+  import { tuningBounds, hueOffset } from '$lib/color/tuning'
+
   type Props = {
+    anchor: Oklch
     value: Oklch
     onchange: (color: Oklch) => void
   }
 
-  let { value, onchange }: Props = $props()
+  let { anchor, value, onchange }: Props = $props()
 
-  const maxC = $derived(maxChromaForLh(value.l, value.h))
-  const clampedC = $derived(Math.min(value.c, maxC))
+  const bounds = $derived(tuningBounds(anchor, value))
 
   function update(patch: Partial<Oklch>) {
     const next = { ...value, ...patch }
-    const bound = maxChromaForLh(next.l, next.h)
-    onchange({ ...next, c: Math.min(next.c, bound) })
+    const { minC, maxC } = tuningBounds(anchor, next)
+    onchange({ ...next, c: Math.max(minC, Math.min(next.c, maxC)) })
   }
 </script>
 
@@ -25,15 +27,15 @@
       class="h-10 w-10 shrink-0 rounded-md border border-border"
       style:background-color={toHex(value)}
     ></span>
-    <code class="text-sm text-muted-foreground">{toHex(value)}</code>
+    <span class="text-sm text-muted-foreground">選択中の色</span>
   </div>
 
   <label class="block text-xs text-muted-foreground">
     L (明るさ) <span class="ml-2">{value.l.toFixed(3)}</span>
     <input
       type="range"
-      min="0"
-      max="1"
+      min={bounds.minL}
+      max={bounds.maxL}
       step="0.001"
       value={value.l}
       oninput={(e) => update({ l: (e.target as HTMLInputElement).valueAsNumber })}
@@ -42,13 +44,14 @@
   </label>
 
   <label class="block text-xs text-muted-foreground">
-    C (彩度) <span class="ml-2">{clampedC.toFixed(3)} / max {maxC.toFixed(3)}</span>
+    C (彩度) <span class="ml-2">{value.c.toFixed(3)}</span>
     <input
       type="range"
-      min="0"
-      max={maxC.toFixed(3)}
+      min={bounds.minC}
+      max={bounds.maxC}
+      disabled={bounds.minC === bounds.maxC}
       step="0.001"
-      value={clampedC}
+      value={value.c}
       oninput={(e) => update({ c: (e.target as HTMLInputElement).valueAsNumber })}
       class="mt-1 block w-full"
     />
@@ -58,11 +61,13 @@
     H (色相) <span class="ml-2">{value.h.toFixed(1)}°</span>
     <input
       type="range"
-      min="0"
-      max="360"
+      min={-bounds.hueRadius}
+      max={bounds.hueRadius}
+      aria-valuetext={`${value.h.toFixed(1)}度`}
       step="0.5"
-      value={value.h}
-      oninput={(e) => update({ h: (e.target as HTMLInputElement).valueAsNumber })}
+      value={hueOffset(anchor.h, value.h)}
+      oninput={(e) =>
+        update({ h: (anchor.h + (e.target as HTMLInputElement).valueAsNumber + 360) % 360 })}
       class="mt-1 block w-full"
     />
   </label>

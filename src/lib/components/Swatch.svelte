@@ -5,12 +5,13 @@
   type Props = {
     color: Oklch
     selected?: boolean
+    description: string
     label?: string
     size?: 'sm' | 'md' | 'lg'
     onclick?: () => void
   }
 
-  let { color, selected = false, label, size = 'md', onclick }: Props = $props()
+  let { color, selected = false, description, label, size = 'md', onclick }: Props = $props()
 
   const sizeClass = $derived(
     {
@@ -25,7 +26,7 @@
   type="button"
   {onclick}
   aria-pressed={selected}
-  title={label ?? toHex(color)}
+  title={label ?? description}
   class="group flex flex-col items-center gap-1 rounded-md p-1 transition hover:bg-accent"
   class:cursor-default={!onclick}
 >

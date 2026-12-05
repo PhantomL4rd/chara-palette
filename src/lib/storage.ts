@@ -1,4 +1,4 @@
-import type { EyeStyle, HairImpression, LipFamily, Oklch, SkinUndertone } from './color/types'
+import type { EyeStyle, HairImpression, Oklch, SkinUndertone } from './color/types'
 
 const KEY = 'chara-palette:v1:saves'
 
@@ -8,10 +8,13 @@ export type SavedPalette = {
   state: SavedState
 }
 
+export type ColorField = 'hairPick' | 'meshPick' | 'eyeLeft' | 'eyeRight'
+
 export type SavedState = {
+  anchors?: Partial<Record<ColorField, Oklch>>
   skinLightness: number
   skinUndertone: SkinUndertone
-  hairTheme: HairImpression
+  hairTheme: HairImpression | null
   hairPick: Oklch | null
   meshEnabled: boolean
   meshPick: Oklch | null
@@ -19,11 +22,6 @@ export type SavedState = {
   eyeLeft: Oklch | null
   heterochromia: boolean
   eyeRight: Oklch | null
-  lipFamily: LipFamily
-  lipPick: Oklch | null
-  cheekPick: Oklch | null
-  eyeshadowPick: Oklch | null
-  facepaintPick: Oklch | null
 }
 
 function isBrowser(): boolean {

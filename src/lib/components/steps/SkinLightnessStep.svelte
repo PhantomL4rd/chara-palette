@@ -26,7 +26,6 @@
       ></span>
       <div class="flex flex-col">
         <span class="text-lg font-medium">{nearest.label}</span>
-        <code class="text-xs text-muted-foreground">{preview}</code>
       </div>
     </div>
 

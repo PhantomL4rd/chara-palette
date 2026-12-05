@@ -15,13 +15,17 @@
     <CandidateGrid
       candidates={palette.meshChoices}
       selected={palette.meshPick}
-      onpick={(c) => (palette.meshPick = c)}
+      onpick={(c) => palette.pick('meshPick', c)}
     />
 
     {#if palette.meshPick}
       <div>
         <div class="mb-2 text-xs text-muted-foreground">微調整</div>
-        <FineTuner value={palette.meshPick} onchange={(c) => palette.updateColor('meshPick', c)} />
+        <FineTuner
+          anchor={palette.anchors.meshPick ?? palette.meshPick}
+          value={palette.meshPick}
+          onchange={(c) => palette.updateColor('meshPick', c)}
+        />
       </div>
     {/if}
   </div>

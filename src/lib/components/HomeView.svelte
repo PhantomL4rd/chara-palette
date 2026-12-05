@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Palette } from '@lucide/svelte'
-  import { toHex } from '$lib/color'
+  import { paletteRows } from '$lib/paletteRows'
   import { palette } from '$lib/state.svelte'
   import { loadSaves, removeSave, type SavedPalette } from '$lib/storage'
 
@@ -50,7 +50,7 @@
     </div>
     <h2 class="text-2xl font-semibold">キャラクターパレット</h2>
     <p class="mt-1 text-sm text-muted-foreground">
-      肌・髪・瞳・リップ——順番に選ぶだけで、あなたらしい配色が完成します
+      FF14のキャラクターの肌・髪・瞳に使いたい色を選べます
     </p>
   </div>
 
@@ -71,15 +71,13 @@
     {:else}
       <div class="space-y-2 pt-1">
         {#each saves as s (s.id)}
-          {@const preview = [
-            s.state.hairPick && toHex(s.state.hairPick),
-            s.state.eyeLeft && toHex(s.state.eyeLeft),
-            s.state.lipPick && toHex(s.state.lipPick),
-          ].filter(Boolean) as string[]}
           <div class="flex items-center gap-2 rounded-md border border-border bg-background p-2">
             <div class="flex gap-1">
-              {#each preview as hex (hex)}
-                <span class="h-6 w-6 rounded-sm border border-border" style:background-color={hex}
+              {#each paletteRows(s.state) as row (row.label)}
+                <span
+                  class="h-6 w-6 rounded-sm border border-border"
+                  title={row.label}
+                  style:background-color={row.hex}
                 ></span>
               {/each}
             </div>
