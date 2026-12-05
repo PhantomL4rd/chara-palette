@@ -32,3 +32,5 @@ bun run dev
 - `bun run check` — 型チェック
 - `bun run lint` — oxlint
 - `bun run fmt` — oxfmt + prettier (.svelte)
+
+共有時のプレビュー画像は `public/ogp.png` です。
