@@ -31,7 +31,7 @@
   class:cursor-default={!onclick}
 >
   <span
-    class="{sizeClass} rounded-md border-2 transition"
+    class="{sizeClass} max-w-full rounded-md border-2 transition"
     class:border-primary={selected}
     class:border-border={!selected}
     style:background-color={toHex(color)}

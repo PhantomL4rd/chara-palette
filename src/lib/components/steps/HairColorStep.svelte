@@ -4,12 +4,13 @@
   import * as Select from '$lib/components/ui/select'
   import CandidateGrid from '../CandidateGrid.svelte'
   import FineTuner from '../FineTuner.svelte'
+  import MeshColorPicker from './MeshColorPicker.svelte'
   import StepShell from '../StepShell.svelte'
 
   const options = $derived([
     {
       value: 'inherit',
-      label: `瞳と同じ（${palette.eyeStyle === '華やか' ? 'ビビッド' : eyeImpressions[palette.eyeStyle]}）`,
+      label: `瞳と同じ印象（${palette.eyeStyle === '華やか' ? 'ビビッド' : eyeImpressions[palette.eyeStyle]}）`,
       theme: null,
     },
     ...Object.values(eyeImpressions).map((theme) => ({
@@ -20,7 +21,10 @@
   ])
 </script>
 
-<StepShell title="髪の色" canGoNext={palette.hairPick !== null}>
+<StepShell
+  title="髪の色"
+  canGoNext={!!palette.hairPick && (!palette.meshEnabled || !!palette.meshPick)}
+>
   <div class="space-y-6">
     <div class="flex items-center gap-3">
       <label for="hair-impression" class="text-sm font-medium">髪の印象</label>
@@ -68,6 +72,23 @@
           onchange={(c) => palette.updateColor('hairPick', c)}
         />
       </div>
+    {/if}
+    {#if palette.hairPick}
+      <button
+        type="button"
+        class="min-h-12 rounded-md border border-border bg-secondary px-4 text-sm hover:bg-accent"
+        aria-expanded={palette.meshEnabled}
+        aria-controls="mesh-colors"
+        onclick={() => (palette.meshEnabled = !palette.meshEnabled)}
+      >
+        {palette.meshEnabled ? 'メッシュを外す' : '＋メッシュを追加'}
+      </button>
+      <section id="mesh-colors" hidden={!palette.meshEnabled}>
+        {#if palette.meshEnabled}
+          <h3 class="mb-3 font-medium">メッシュの色</h3>
+          <MeshColorPicker />
+        {/if}
+      </section>
     {/if}
   </div>
 </StepShell>

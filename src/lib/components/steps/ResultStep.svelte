@@ -49,6 +49,19 @@
     {/each}
   </div>
 
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button
+      type="button"
+      class="min-h-12 rounded-md border border-border bg-secondary px-4 text-sm hover:bg-accent"
+      onclick={() => palette.gotoSection('eye')}>瞳を調整</button
+    >
+    <button
+      type="button"
+      class="min-h-12 rounded-md border border-border bg-secondary px-4 text-sm hover:bg-accent"
+      onclick={() => palette.gotoSection('hair')}>髪を調整</button
+    >
+  </div>
+
   <div
     class="mt-8 flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-4"
   >

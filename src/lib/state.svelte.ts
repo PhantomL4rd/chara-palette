@@ -24,13 +24,8 @@ export type SectionKey = (typeof SECTIONS)[number]['key']
 export const STEPS = [
   { key: 'skin-undertone', section: 'skin' as SectionKey },
   { key: 'skin-lightness', section: 'skin' as SectionKey },
-  { key: 'eye-style', section: 'eye' as SectionKey },
   { key: 'eye-left', section: 'eye' as SectionKey },
-  { key: 'hetero-toggle', section: 'eye' as SectionKey },
-  { key: 'eye-right', section: 'eye' as SectionKey },
   { key: 'hair-color', section: 'hair' as SectionKey },
-  { key: 'mesh-toggle', section: 'hair' as SectionKey },
-  { key: 'mesh-color', section: 'hair' as SectionKey },
   { key: 'result', section: 'result' as SectionKey },
 ] as const
 
@@ -53,6 +48,9 @@ class PaletteStore {
   view: 'home' | 'wizard' = $state('home')
   step: number = $state(0)
 
+  private beforeEdit = $state<SavedState | null>(null)
+  editingResult = $derived(this.beforeEdit !== null)
+
   customSkin: Oklch | null = $state(null)
   skinLightness: number = $state(INITIAL_STATE.skinLightness)
   skinUndertone: SkinUndertone = $state(INITIAL_STATE.skinUndertone)
@@ -69,7 +67,8 @@ class PaletteStore {
   eyeRight: Oklch | null = $state(INITIAL_STATE.eyeRight)
 
   skin: Oklch = $derived(
-    this.customSkin ?? skinToOklch({ lightness: this.skinLightness, undertone: this.skinUndertone }),
+    this.customSkin ??
+      skinToOklch({ lightness: this.skinLightness, undertone: this.skinUndertone }),
   )
   hairTheme = $derived(effectiveHairTheme(this.eyeStyle, this.hairOverride))
   hairChoices: Oklch[] = $derived(hairCandidates(this.hairTheme))
@@ -94,7 +93,6 @@ class PaletteStore {
   pick(field: ColorField, color: Oklch) {
     this.anchors[field] = color
     this[field] = color
-    if (field === 'hairPick') this.meshPick = null
   }
 
   updateColor(field: ColorField, color: Oklch) {
@@ -104,18 +102,21 @@ class PaletteStore {
 
   shouldSkip(key: StepKey): boolean {
     if (key === 'skin-lightness' && this.customSkin) return true
-    if (key === 'mesh-color' && !this.meshEnabled) return true
-    if (key === 'eye-right' && !this.heterochromia) return true
     return false
   }
 
   next() {
+    if (this.editingResult) return this.gotoSection('result')
     let i = this.step + 1
     while (i < STEPS.length && this.shouldSkip(STEPS[i].key)) i++
     this.step = Math.min(i, STEPS.length - 1)
   }
 
   back() {
+    if (this.beforeEdit) {
+      this.restore(this.beforeEdit)
+      return this.gotoSection('result')
+    }
     let i = this.step - 1
     while (i > 0 && this.shouldSkip(STEPS[i].key)) i--
     this.step = Math.max(i, 0)
@@ -124,6 +125,12 @@ class PaletteStore {
   goto(index: number) {
     if (index < 0 || index >= STEPS.length) return
     if (this.shouldSkip(STEPS[index].key)) return
+    if (this.step === index) return
+    this.beforeEdit =
+      STEPS[this.step].section === 'result' &&
+      (STEPS[index].section === 'eye' || STEPS[index].section === 'hair')
+        ? this.snapshot()
+        : null
     this.step = index
   }
 
@@ -150,6 +157,7 @@ class PaletteStore {
   }
 
   restore(s: SavedState) {
+    this.beforeEdit = null
     this.anchors = { ...s.anchors }
     this.customSkin = s.customSkin ?? null
     this.skinLightness = s.skinLightness

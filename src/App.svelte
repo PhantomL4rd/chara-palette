@@ -4,12 +4,7 @@
   import SkinUndertoneStep from '$lib/components/steps/SkinUndertoneStep.svelte'
   import SkinLightnessStep from '$lib/components/steps/SkinLightnessStep.svelte'
   import HairColorStep from '$lib/components/steps/HairColorStep.svelte'
-  import MeshToggleStep from '$lib/components/steps/MeshToggleStep.svelte'
-  import MeshColorStep from '$lib/components/steps/MeshColorStep.svelte'
-  import EyeStyleStep from '$lib/components/steps/EyeStyleStep.svelte'
   import EyeLeftStep from '$lib/components/steps/EyeLeftStep.svelte'
-  import HeteroToggleStep from '$lib/components/steps/HeteroToggleStep.svelte'
-  import EyeRightStep from '$lib/components/steps/EyeRightStep.svelte'
   import ResultStep from '$lib/components/steps/ResultStep.svelte'
   import PaletteBar from '$lib/components/PaletteBar.svelte'
   import SideDrawer from '$lib/components/SideDrawer.svelte'
@@ -61,18 +56,8 @@
         <SkinLightnessStep />
       {:else if stepKey === 'hair-color'}
         <HairColorStep />
-      {:else if stepKey === 'mesh-toggle'}
-        <MeshToggleStep />
-      {:else if stepKey === 'mesh-color'}
-        <MeshColorStep />
-      {:else if stepKey === 'eye-style'}
-        <EyeStyleStep />
       {:else if stepKey === 'eye-left'}
         <EyeLeftStep />
-      {:else if stepKey === 'hetero-toggle'}
-        <HeteroToggleStep />
-      {:else if stepKey === 'eye-right'}
-        <EyeRightStep />
       {:else if stepKey === 'result'}
         <ResultStep />
       {/if}
