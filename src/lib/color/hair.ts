@@ -1,4 +1,4 @@
-import { clampToSrgb, toHex } from './oklch'
+import { clampToSrgb } from './oklch'
 import type { HairImpression, Oklch } from './types'
 
 const NATURAL_HAIR: Oklch[] = [
@@ -58,32 +58,48 @@ export function hairCandidates(theme: HairImpression): Oklch[] {
   return HAIR_PALETTES[theme].map((c) => clampToSrgb(c))
 }
 
+function labDistance(x: Oklch, y: Oklch): number {
+  const radians = Math.PI / 180
+  return Math.hypot(
+    x.l - y.l,
+    x.c * Math.cos(x.h * radians) - y.c * Math.cos(y.h * radians),
+    x.c * Math.sin(x.h * radians) - y.c * Math.sin(y.h * radians),
+  )
+}
+
 export function meshCandidates(hair: Oklch): Oklch[] {
-  const normH = (dh: number) => (hair.h + dh + 360) % 360
-  const variants: Oklch[] = [
-    { l: 0.35, c: hair.c, h: hair.h },
-    { l: 0.75, c: hair.c * 0.8, h: hair.h },
-    { l: hair.l, c: Math.min(hair.c + 0.1, 0.28), h: hair.h },
-    { l: hair.l, c: Math.min(hair.c + 0.05, 0.22), h: normH(30) },
-    { l: hair.l, c: Math.min(hair.c + 0.05, 0.22), h: normH(-30) },
-    { l: 0.55, c: 0.2, h: normH(60) },
-    { l: 0.55, c: 0.2, h: normH(-60) },
-    { l: 0.55, c: 0.22, h: normH(180) },
-    { l: 0.7, c: 0.15, h: normH(180) },
-    { l: 0.55, c: 0.2, h: normH(150) },
-    { l: 0.85, c: 0.03, h: hair.h },
-    { l: 0.25, c: 0.03, h: hair.h },
-  ]
-  const accents = Array.from({ length: 18 }, (_, i) => ({
-    l: 0.72 - hair.l * 0.2,
-    c: 0.12 + hair.c * 0.25,
-    h: normH(10 + i * 20),
-  }))
-  const distinct = new Map<string, Oklch>()
-  for (const candidate of [...variants, ...accents]) {
+  const base = clampToSrgb(hair)
+  const candidates: Oklch[] = []
+  function add(candidate: Oklch): boolean {
     const color = clampToSrgb(candidate)
-    const hex = toHex(color)
-    if (!distinct.has(hex)) distinct.set(hex, color)
+    if (
+      labDistance(color, base) < 0.06 ||
+      candidates.some((other) => labDistance(color, other) < 0.06)
+    ) {
+      return false
+    }
+    candidates.push(color)
+    return true
   }
-  return [...distinct.values()]
+
+  const direction = base.l < 0.5 ? 1 : -1
+  const c = base.c < 0.015 ? 0 : base.c * 0.8
+  const h = c === 0 ? 0 : base.h
+  function addTones(offset: number, farther: number) {
+    const opposite = base.l - direction * offset
+    add({ l: base.l + direction * offset, c, h })
+    const l = opposite >= 0.04 && opposite <= 0.96 ? opposite : base.l + direction * farther
+    add({ l, c, h })
+  }
+  addTones(0.09, 0.17)
+  addTones(0.28, 0.44)
+
+  const lightness = 0.77 - base.l * 0.23
+  const chroma = 0.135 + Math.min(base.c, 0.3) * 0.19
+  for (const hue of [25, 65, 95, 150, 195, 255, 300, 345]) {
+    if (!add({ l: lightness, c: chroma, h: hue })) {
+      add({ l: lightness + direction * 0.12, c: chroma, h: hue })
+    }
+  }
+  return candidates
 }
