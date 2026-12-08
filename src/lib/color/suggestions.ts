@@ -3,6 +3,9 @@ import type { EyeStyle, HairImpression, Oklch } from './types'
 
 const radians = Math.PI / 180
 
+const brownHue = 55
+const spectrumHues = [24, 62, 94, 125, 155, 185, 215, 248, 278, 308, 338]
+
 function labAxes(color: Oklch) {
   return [color.c * Math.cos(color.h * radians), color.c * Math.sin(color.h * radians)]
 }
@@ -14,12 +17,12 @@ export function skinSuggestions(
   eyes: Oklch[] = [],
 ): Oklch[] {
   const [skinA, skinB] = labAxes(skin)
-  let aTint = skinA * 0.22
-  let bTint = skinB * 0.22
-  for (const eye of eyes) {
+  let aTint = skinA * 0.12
+  let bTint = skinB * 0.12
+  for (const eye of part === 'hair' ? eyes : []) {
     const [a, b] = labAxes(eye)
-    aTint += (a * 0.08) / eyes.length
-    bTint += (b * 0.08) / eyes.length
+    aTint += (a * 0.05) / eyes.length
+    bTint += (b * 0.05) / eyes.length
   }
   const chroma = {
     くすみ: 0.052,
@@ -28,15 +31,17 @@ export function skinSuggestions(
     パステル: 0.065,
     ディープ: 0.13,
   }[impression]
-  const startHue = 55 + (skin.h - 55) * 0.32
-  return Array.from({ length: 12 }, (_, i) => {
-    const angle = (startHue + i * 30) * radians
+  const tintChroma = Math.hypot(aTint, bTint)
+  return [brownHue, ...spectrumHues].map((hue, i) => {
+    const angle = hue * radians
     const brown = i === 0
     const c = brown ? Math.min(chroma, 0.105) : chroma
-    const a = c * Math.cos(angle) + aTint
-    const b = c * Math.sin(angle) + bTint
+    // 色みの加算を基準彩度の16%以内に抑え、低彩度の枠でも隣の色系統に移らないようにする。
+    const tintScale = tintChroma > 0 ? Math.min(1, (c * 0.16) / tintChroma) : 0
+    const a = c * Math.cos(angle) + aTint * tintScale
+    const b = c * Math.sin(angle) + bTint * tintScale
     const tone = ((i * 5) % 12) / 11
-    let baseLightness = brown ? 0.39 : part === 'hair' ? 0.28 + tone * 0.51 : 0.33 + tone * 0.39
+    let baseLightness = brown ? 0.39 : part === 'hair' ? 0.34 + tone * 0.39 : 0.365 + tone * 0.32
     if (impression === 'パステル') baseLightness = 0.88 + tone * 0.04
     if (impression === 'ディープ') baseLightness = 0.28 + tone * 0.12
     return clampToSrgb({

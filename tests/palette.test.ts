@@ -127,3 +127,34 @@ test('肌色のHEXは前後の空白と任意の#を受け付け、3桁または
     expect(parseSkinHex(value)).toBeNull()
   }
 })
+
+const slotHues = [55, 24, 62, 94, 125, 155, 185, 215, 248, 278, 308, 338]
+const hueDistance = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180)
+
+for (const part of ['eye', 'hair'] as const) {
+  test(part + ' keeps the brown and eleven hue families in place across skin tones', () => {
+    const eyes = part === 'hair' ? [{ l: 0.5, c: 0.24, h: 255 }] : []
+    for (const impression of Object.values(eyeImpressions)) {
+      const sets = [
+        { l: 0.7, c: 0.08, h: 359.9 }, { l: 0.7, c: 0.08, h: 0.1 },
+        { l: 0.7, c: 0.00001, h: 240 }, { l: 0.92, c: 0.04, h: 65 },
+        { l: 0.38, c: 0.07, h: 40 }, { l: 0.6, c: 0.25, h: 295 },
+      ].map((skin) => skinSuggestions(part, skin, impression, eyes))
+      for (const colors of sets) {
+        expect(colors).toHaveLength(12)
+        expect(new Set(colors.map(toHex)).size).toBe(12)
+        colors.forEach((color, i) => expect(hueDistance(color.h, slotHues[i])).toBeLessThan(11))
+      }
+      sets[0].forEach((color, i) => expect(hueDistance(color.h, sets[1][i].h)).toBeLessThan(0.1))
+    }
+  })
+}
+
+test('hair suggestions retain a tint from the eyes and from skin at equal lightness', () => {
+  const skin = { l: 0.7, c: 0.08, h: 50 }
+  const eye = { l: 0.5, c: 0.12, h: 240 }
+  const hair = (h: number, eyes: typeof eye[]) =>
+    skinSuggestions('hair', { ...skin, h }, 'ナチュラル', eyes).map(toHex)
+  expect(hair(50, [eye])).not.toEqual(hair(50, []))
+  expect(hair(50, [eye])).not.toEqual(hair(110, [eye]))
+})
