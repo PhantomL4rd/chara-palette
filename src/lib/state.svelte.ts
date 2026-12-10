@@ -5,6 +5,7 @@ import {
   eyeSuggestions,
   hairCandidates,
   skinSuggestions,
+  skinNeutrals,
   meshCandidates,
   skinToOklch,
   clampToSrgb,
@@ -75,6 +76,7 @@ class PaletteStore {
   meshChoices: Oklch[] = $derived(this.hairPick ? meshCandidates(this.hairPick) : [])
   eyeChoices: Oklch[] = $derived(eyeCandidates(this.eyeStyle))
 
+  neutralSuggestions = $derived(skinNeutrals(this.skin))
   hairSuggestions = $derived(
     skinSuggestions(
       'hair',

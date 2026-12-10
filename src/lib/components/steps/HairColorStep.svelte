@@ -54,6 +54,14 @@
         onpick={(c) => palette.pick('hairPick', c)}
       />
     </section>
+    <section>
+      <h3 class="mb-2 text-sm font-medium">この肌になじむモノトーン</h3>
+      <CandidateGrid
+        candidates={palette.neutralSuggestions}
+        selected={palette.hairPick}
+        onpick={(c) => palette.pick('hairPick', c)}
+      />
+    </section>
     <details>
       <summary class="mb-2 cursor-pointer text-sm text-muted-foreground">ほかの色を見る</summary>
       <CandidateGrid

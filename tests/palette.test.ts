@@ -1,3 +1,4 @@
+import { skinNeutrals } from '../src/lib/color/suggestions'
 import { parseSkinHex } from '../src/lib/color/skin'
 import { eyeImpressions, effectiveHairTheme, hairCandidates, type EyeStyle } from '../src/lib/color'
 import { test, expect } from 'bun:test'
@@ -157,4 +158,19 @@ test('hair suggestions retain a tint from the eyes and from skin at equal lightn
     skinSuggestions('hair', { ...skin, h }, 'ナチュラル', eyes).map(toHex)
   expect(hair(50, [eye])).not.toEqual(hair(50, []))
   expect(hair(50, [eye])).not.toEqual(hair(110, [eye]))
+})
+
+test('白から黒までグレー4色を挟んで明るい順に並び、肌の色みをそれぞれ反映する', () => {
+  const warm = skinNeutrals({ l: 0.7, c: 0.1, h: 70 })
+  const cool = skinNeutrals({ l: 0.7, c: 0.1, h: 260 })
+  for (const colors of [warm, cool]) {
+    expect(colors).toHaveLength(6)
+    expect(colors[0].l).toBeGreaterThan(0.9)
+    for (let i = 1; i < colors.length; i++) {
+      expect(colors[i - 1].l - colors[i].l).toBeGreaterThan(0.1)
+    }
+    expect(colors[5].l).toBeLessThan(0.25)
+    expect(colors.every((color) => color.c < 0.03)).toBe(true)
+  }
+  warm.forEach((color, i) => expect(toHex(color)).not.toBe(toHex(cool[i])))
 })

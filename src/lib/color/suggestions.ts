@@ -10,6 +10,16 @@ function labAxes(color: Oklch) {
   return [color.c * Math.cos(color.h * radians), color.c * Math.sin(color.h * radians)]
 }
 
+export function skinNeutrals(skin: Oklch): Oklch[] {
+  const c = Math.min(0.024, skin.c * 0.24)
+  const white = 0.91 + skin.l * 0.06
+  const black = 0.15 + skin.l * 0.1
+  return Array.from({ length: 6 }, (_, i) => {
+    const l = white + (black - white) * (i / 5)
+    return clampToSrgb({ l, c, h: skin.h })
+  })
+}
+
 export function skinSuggestions(
   part: 'hair' | 'eye',
   skin: Oklch,
