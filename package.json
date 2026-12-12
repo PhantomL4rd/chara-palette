@@ -10,7 +10,7 @@
     "bits-ui": "^2.20.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.86.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-svelte": "^4.1.1",
     "svelte": "^5.59.2",
     "svelte-check": "^4.7.9",
