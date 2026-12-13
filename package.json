@@ -15,15 +15,16 @@
     "svelte": "^5.59.2",
     "svelte-check": "^4.7.9",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2",
+    "typescript": "~6.0.3",
+    "@typescript/native": "npm:typescript@7.0.2",
     "vite": "^8.4.0"
   },
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "bun run check && vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "check": "svelte-check --tsgo --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "lint": "oxlint",
     "fmt": "oxfmt src && prettier --write 'src/**/*.svelte'",
     "fmt:check": "oxfmt --check src && prettier --check 'src/**/*.svelte'"
