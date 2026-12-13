@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { Home, Info, Menu, MessageCircle, VenetianMask, X } from '@lucide/svelte'
+  import { FileText, Home, Info, Menu, MessageCircle, VenetianMask, X } from '@lucide/svelte'
 
   let drawer: HTMLDialogElement
   const links = [
     { label: 'ホーム', icon: Home, href: 'https://pl4rd.com/' },
+    { label: '利用規約', icon: FileText, href: 'https://pl4rd.com/terms' },
     { label: 'プライバシーポリシー', icon: VenetianMask, href: 'https://pl4rd.com/privacy' },
     {
       label: 'お問い合わせ',
