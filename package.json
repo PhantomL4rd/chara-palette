@@ -6,7 +6,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/svelte": "^5.0.9",
-    "@types/node": "^24.19.0",
+    "@types/node": "^26.6.12",
     "bits-ui": "^2.20.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
