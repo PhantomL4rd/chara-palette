@@ -32,7 +32,7 @@
   <form method="dialog" aria-hidden="true" class="absolute inset-0">
     <button type="submit" tabindex="-1" aria-label="閉じる" class="h-full w-full"></button>
   </form>
-  <div class="panel absolute inset-y-0 right-0 w-64 max-w-full overflow-y-auto bg-card shadow-xl">
+  <div class="panel absolute inset-y-0 right-0 w-64 max-w-full overflow-y-auto bg-card/90 shadow-xl">
     <div class="flex items-center justify-between border-b border-border p-4">
       <h2 id="drawer-title" class="font-bold">メニュー</h2>
       <button
