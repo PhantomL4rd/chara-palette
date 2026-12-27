@@ -12,6 +12,7 @@
 
   let { anchor, value, onchange }: Props = $props()
 
+  const hex = $derived(toHex(value))
   const bounds = $derived(tuningBounds(anchor, value))
 
   const tracks = $derived(tuningTracks(anchor, value))
@@ -27,11 +28,10 @@
 
 <div class="space-y-3 rounded-md border border-border bg-card p-4">
   <div class="flex items-center gap-3">
-    <span
-      class="h-10 w-10 shrink-0 rounded-md border border-border"
-      style:background-color={toHex(value)}
+    <span class="h-10 w-10 shrink-0 rounded-md border border-border" style:background-color={hex}
     ></span>
     <span class="text-sm text-muted-foreground">選択中の色</span>
+    <code class="select-all text-sm">{hex}</code>
   </div>
 
   <label class="block text-xs text-muted-foreground">

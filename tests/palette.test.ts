@@ -174,3 +174,33 @@ test('白から黒までグレー4色を挟んで明るい順に並び、肌の�
   }
   warm.forEach((color, i) => expect(toHex(color)).not.toBe(toHex(cool[i])))
 })
+
+test('全色味の肌スライダーで表示値がS72・B89を超えない', () => {
+  for (const undertone of ['黄み', '青み', '赤み', 'ニュートラル'] as const) {
+    for (let i = 35; i <= 95; i++) {
+      const [, s, b] = hexToHsb(toHex(skinToOklch({ lightness: i / 100, undertone })))
+      expect(s).toBeLessThanOrEqual(72)
+      expect(b).toBeLessThanOrEqual(89)
+    }
+  }
+})
+
+test('保存色は肌だけを補正し、指定したHEXを保持する', () => {
+  for (const [hex, expected] of [
+    ['#F00', [0, 72, 89]],
+    ['#FFF', [0, 0, 89]],
+    ['#800000', [0, 72, 50]],
+    ['#010000', [0, 0, 0]],
+    ['#369', [210, 67, 60]],
+  ] as const) {
+    const customSkin = parseSkinHex(hex)!
+    const rows = paletteRows({
+      customSkin, skinLightness: 0.8, skinUndertone: '黄み',
+      hairTheme: null, hairPick: customSkin, meshEnabled: false, meshPick: null,
+      eyeStyle: '自然', eyeLeft: null, heterochromia: false, eyeRight: null,
+    })
+    expect(hexToHsb(rows[0].hex)).toEqual(expected)
+    expect(rows[1].hex).toBe(hex)
+    expect(toHex(customSkin)).toBe(hex)
+  }
+})

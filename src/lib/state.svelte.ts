@@ -67,8 +67,11 @@ class PaletteStore {
   eyeRight: Oklch | null = $state(INITIAL_STATE.eyeRight)
 
   skin: Oklch = $derived(
-    this.customSkin ??
-      skinToOklch({ lightness: this.skinLightness, undertone: this.skinUndertone }),
+    skinToOklch({
+      customSkin: this.customSkin,
+      lightness: this.skinLightness,
+      undertone: this.skinUndertone,
+    }),
   )
   hairTheme = $derived(effectiveHairTheme(this.eyeStyle, this.hairOverride))
   hairChoices: Oklch[] = $derived(hairCandidates(this.hairTheme))

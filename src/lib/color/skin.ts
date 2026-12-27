@@ -1,4 +1,5 @@
-import { fromHex } from './oklch'
+import Color from 'colorjs.io'
+import { fromHex, toHex } from './oklch'
 import type { Oklch, SkinUndertone } from './types'
 
 const ANCHORS: Record<SkinUndertone, { light: Oklch; dark: Oklch }> = {
@@ -22,17 +23,38 @@ export const SKIN_PRESETS = [
 export type SkinInput = {
   lightness: number
   undertone: SkinUndertone
+  customSkin?: Oklch | null
 }
 
-export function skinToOklch({ lightness, undertone }: SkinInput): Oklch {
+const SKIN_MAX_S = 72
+const SKIN_MAX_B = 89
+
+function limitSkin(color: Oklch): Oklch {
+  const hsv = new Color(toHex(color)).to('hsv')
+  const s = hsv.coords[1] ?? 0
+  const b = hsv.coords[2] ?? 0
+  if (Math.round(s) <= SKIN_MAX_S && Math.round(b) <= SKIN_MAX_B) return color
+
+  const peak = Math.round((Math.min(b, SKIN_MAX_B) * 255) / 100)
+  const low = peak * (1 - Math.min(s, SKIN_MAX_S) / 100)
+  // 暗い色ではHEXへの丸めで彩度が上限を超えるため、必要なときだけ切り上げる。
+  const roundedS = 100 * (1 - Math.round(low) / peak)
+  hsv.coords[1] =
+    Math.round(roundedS) > SKIN_MAX_S ? 100 * (1 - Math.ceil(low) / peak) : Math.min(s, SKIN_MAX_S)
+  hsv.coords[2] = (peak * 100) / 255
+  return fromHex(hsv.to('srgb').toString({ format: 'hex' }))
+}
+
+export function skinToOklch({ lightness, undertone, customSkin }: SkinInput): Oklch {
+  if (customSkin) return limitSkin(customSkin)
   const { light, dark } = ANCHORS[undertone]
   const range = light.l - dark.l
   const t = Math.max(0, Math.min(1, (lightness - dark.l) / range))
-  return {
+  return limitSkin({
     l: lightness,
     c: dark.c + (light.c - dark.c) * t,
     h: dark.h + (light.h - dark.h) * t,
-  }
+  })
 }
 
 export function parseSkinHex(value: string): Oklch | null {

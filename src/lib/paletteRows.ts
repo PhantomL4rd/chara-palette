@@ -8,8 +8,11 @@ export function paletteRows(state: SavedState) {
   }
   add(
     '肌',
-    state.customSkin ??
-      skinToOklch({ lightness: state.skinLightness, undertone: state.skinUndertone }),
+    skinToOklch({
+      customSkin: state.customSkin,
+      lightness: state.skinLightness,
+      undertone: state.skinUndertone,
+    }),
     60,
   )
   add('髪', state.hairPick, 30)

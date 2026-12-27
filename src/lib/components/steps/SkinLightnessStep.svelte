@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { toHex } from '$lib/color'
+  import { hexToHsb, toHex } from '$lib/color'
   import { SKIN_L_MAX, SKIN_L_MIN, SKIN_PRESETS } from '$lib/color/skin'
   import { palette } from '$lib/state.svelte'
   import StepShell from '../StepShell.svelte'
 
+  const hex = $derived(toHex(palette.skin))
+  const [h, s, b] = $derived(hexToHsb(hex))
   const nearest = $derived(
     SKIN_PRESETS.reduce((prev, cur) =>
       Math.abs(cur.l - palette.skinLightness) < Math.abs(prev.l - palette.skinLightness)
@@ -16,12 +18,12 @@
 <StepShell title="肌の明るさ" subtitle="スライダーで肌の明るさを調整してください">
   <div class="space-y-6">
     <div class="flex items-center gap-4 rounded-xl border border-border bg-card p-5">
-      <span
-        class="h-20 w-20 shrink-0 rounded-md border border-border"
-        style:background-color={toHex(palette.skin)}
+      <span class="h-20 w-20 shrink-0 rounded-md border border-border" style:background-color={hex}
       ></span>
       <div class="flex flex-col">
         <span class="text-lg font-medium">{nearest.label}</span>
+        <code class="select-all text-sm">{hex}</code>
+        <span class="text-sm tabular-nums">HSB {h}° / {s}% / {b}%</span>
       </div>
     </div>
 
@@ -36,6 +38,7 @@
         max={SKIN_L_MAX}
         step="0.01"
         aria-label="肌の明るさ"
+        aria-valuetext={`HSB ${h}° / ${s}% / ${b}%`}
         bind:value={palette.skinLightness}
         class="w-full"
       />
