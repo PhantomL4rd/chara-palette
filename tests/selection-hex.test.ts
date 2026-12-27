@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { createServer } from 'vite'
 import { fromHex, toHex } from '../src/lib/color'
 
-test('肌の選択と瞳・髪・メッシュの微調整では色見本と同じHEXを表示する', async () => {
+test('肌の色味の候補ではHEXを省き、入力プレビューと色の調整画面にはHEXを表示する', async () => {
   const server = await createServer({
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     appType: 'custom',
@@ -10,19 +10,21 @@ test('肌の選択と瞳・髪・メッシュの微調整では色見本と同�
   try {
     const { render } = await server.ssrLoadModule('svelte/server')
     const { palette } = await server.ssrLoadModule('/src/lib/state.svelte.ts')
-    const steps = await Promise.all([
+    const [{ default: Undertone }, { default: Lightness }] = await Promise.all([
       server.ssrLoadModule('/src/lib/components/steps/SkinUndertoneStep.svelte'),
       server.ssrLoadModule('/src/lib/components/steps/SkinLightnessStep.svelte'),
     ])
-    for (const { default: Step } of steps) {
-      const { body } = render(Step)
-      expect(body).not.toContain('上限')
-      expect(body).toContain(`>${toHex(palette.skin)}<`)
-    }
+    const choices = render(Undertone).body
+    expect(choices).not.toContain('上限')
+    expect(choices).toContain('黄み')
+    expect(choices.replace(/<[^>]*>/g, '')).not.toMatch(/#[0-9a-f]{6}/i)
+    const lightness = render(Lightness).body
+    expect(lightness).not.toContain('上限')
+    expect(lightness).toContain(`>${toHex(palette.skin)}<`)
     palette.customSkin = fromHex('#FFF')
-    const preview = render(steps[0].default).body
+    const preview = render(Undertone).body
     expect(preview).not.toContain('上限')
-    expect(preview).toContain(toHex(palette.skin))
+    expect(preview).toContain(`${toHex(palette.skin)} · HSB`)
     const { default: FineTuner } = await server.ssrLoadModule('/src/lib/components/FineTuner.svelte')
     const anchor = fromHex('#906040')
     const value = fromHex('#946444')

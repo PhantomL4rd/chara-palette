@@ -39,10 +39,7 @@
           class="h-12 w-12 shrink-0 rounded-md border border-border"
           style:background-color={hex}
         ></span>
-        <span class="flex flex-col">
-          <span>{u}</span>
-          <code class="text-sm opacity-90">{hex}</code>
-        </span>
+        <span>{u}</span>
       </BigButton>
     {/each}
     <div>
