@@ -3,21 +3,21 @@
   "version": "0.0.0",
   "devDependencies": {
     "@internationalized/date": "^3.12.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.12",
-    "bits-ui": "^2.24.1",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "bits-ui": "^2.24.3",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
     "prettier-plugin-svelte": "^4.2.0",
-    "svelte": "^5.61.1",
-    "svelte-check": "^4.8.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "@typescript/native": "npm:typescript@7.0.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.5"
   },
   "private": true,
   "scripts": {
@@ -31,7 +31,7 @@
   },
   "type": "module",
   "dependencies": {
-    "@lucide/svelte": "^1.94.0",
+    "@lucide/svelte": "^1.96.0",
     "clsx": "^2.1.1",
     "colorjs.io": "^0.7.1",
     "mode-watcher": "^1.1.0",
