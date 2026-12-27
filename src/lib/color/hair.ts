@@ -67,14 +67,22 @@ function labDistance(x: Oklch, y: Oklch): number {
   )
 }
 
-export function meshCandidates(hair: Oklch): Oklch[] {
+export const meshModes = ['なじませる', 'ビビッド'] as const
+export type MeshMode = (typeof meshModes)[number]
+
+export function meshCandidates(
+  hair: Oklch,
+  mode: MeshMode = 'なじませる',
+  eyes: Oklch[] = [],
+): Oklch[] {
   const base = clampToSrgb(hair)
   const candidates: Oklch[] = []
+  const minDistance = mode === 'なじませる' ? 0.045 : 0.06
   function add(candidate: Oklch): boolean {
     const color = clampToSrgb(candidate)
     if (
-      labDistance(color, base) < 0.06 ||
-      candidates.some((other) => labDistance(color, other) < 0.06)
+      labDistance(color, base) < minDistance ||
+      candidates.some((other) => labDistance(color, other) < minDistance)
     ) {
       return false
     }
@@ -83,23 +91,43 @@ export function meshCandidates(hair: Oklch): Oklch[] {
   }
 
   const direction = base.l < 0.5 ? 1 : -1
-  const c = base.c < 0.015 ? 0 : base.c * 0.8
-  const h = c === 0 ? 0 : base.h
-  function addTones(offset: number, farther: number) {
-    const opposite = base.l - direction * offset
-    add({ l: base.l + direction * offset, c, h })
-    const l = opposite >= 0.04 && opposite <= 0.96 ? opposite : base.l + direction * farther
-    add({ l, c, h })
-  }
-  addTones(0.09, 0.17)
-  addTones(0.28, 0.44)
+  const neutral = base.c < 0.015
+  if (mode === 'なじませる') {
+    const chroma = neutral ? 0 : base.c * 0.8
+    const hue = neutral ? 0 : base.h
+    for (const offset of [0.09, -0.09, 0.18]) {
+      const l = base.l + direction * offset
+      if (l >= 0.04 && l <= 0.96) add({ l, c: chroma, h: hue })
+      if (candidates.length === 2) break
+    }
 
-  const lightness = 0.77 - base.l * 0.23
-  const chroma = 0.135 + Math.min(base.c, 0.3) * 0.19
-  for (const hue of [25, 65, 95, 150, 195, 255, 300, 345]) {
-    if (!add({ l: lightness, c: chroma, h: hue })) {
-      add({ l: lightness + direction * 0.12, c: chroma, h: hue })
+    const center = Math.max(0.24, Math.min(0.8, base.l))
+    const tintChroma = Math.min(0.09, 0.065 + base.c * 0.25)
+    for (const h of [18, 55, 94, 130, 165, 205, 250, 282, 315, 346]) {
+      for (const offset of [0, 0.055, -0.055, 0.11, -0.11, 0.165, -0.165]) {
+        const l = center + direction * offset
+        if (l < 0.18 || l > 0.9 || Math.abs(l - base.l) > 0.3) continue
+        const tint = clampToSrgb({ l, c: tintChroma, h })
+        if (tint.c > 0.03 && add(tint)) break
+      }
+    }
+    return candidates
+  }
+
+  function accent(h: number) {
+    const levels = base.l < 0.5 ? [0.73, 0.61, 0.82, 0.52] : [0.61, 0.73, 0.52, 0.82]
+    for (const l of levels) {
+      const color = clampToSrgb({ l, c: 0.23, h })
+      if (color.c > 0.08 && add(color)) break
     }
   }
+
+  const hues = eyes.filter((eye) => eye.c >= 0.015).map((eye) => eye.h)
+  if (!neutral) hues.push(base.h, (base.h + 180) % 360, (base.h + 35) % 360, (base.h + 325) % 360)
+  for (const hue of [...hues, 45, 175, 275, 325]) {
+    if (candidates.length === 4) break
+    accent(hue)
+  }
+  for (const hue of [25, 65, 95, 150, 195, 255, 300, 345]) accent(hue)
   return candidates
 }

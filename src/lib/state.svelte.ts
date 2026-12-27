@@ -6,7 +6,6 @@ import {
   hairCandidates,
   skinSuggestions,
   skinNeutrals,
-  meshCandidates,
   skinToOklch,
   clampToSrgb,
 } from './color'
@@ -73,7 +72,6 @@ class PaletteStore {
   )
   hairTheme = $derived(effectiveHairTheme(this.eyeStyle, this.hairOverride))
   hairChoices: Oklch[] = $derived(hairCandidates(this.hairTheme))
-  meshChoices: Oklch[] = $derived(this.hairPick ? meshCandidates(this.hairPick) : [])
   eyeChoices: Oklch[] = $derived(eyeCandidates(this.eyeStyle))
 
   neutralSuggestions = $derived(skinNeutrals(this.skin))

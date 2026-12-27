@@ -15,3 +15,20 @@ export function tuningBounds(anchor: Oklch, value: Oklch) {
     hueRadius: 15,
   }
 }
+
+export function tunedColor(anchor: Oklch, next: Oklch): Oklch {
+  const { minC, maxC } = tuningBounds(anchor, next)
+  return { ...next, c: Math.max(minC, Math.min(next.c, maxC)) }
+}
+
+export function tuningTracks(anchor: Oklch, value: Oklch) {
+  const { minL, maxL, minC, maxC, hueRadius } = tuningBounds(anchor, value)
+  const positions = [0, 0.25, 0.5, 0.75, 1]
+  return {
+    l: positions.map((t) => tunedColor(anchor, { ...value, l: minL + t * (maxL - minL) })),
+    c: positions.map((t) => ({ ...value, c: minC + t * (maxC - minC) })),
+    h: positions.map((t) =>
+      tunedColor(anchor, { ...value, h: (anchor.h + (2 * t - 1) * hueRadius + 360) % 360 }),
+    ),
+  }
+}
