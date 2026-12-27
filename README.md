@@ -41,6 +41,6 @@ bun run dev
 
 ## TypeScript の型検査
 
-`bun run check` は `svelte-check --tsgo` で Svelte ファイルを検査します。svelte-check 4.7.9 が読み込む JavaScript API には TypeScript 6 を使い、型検査用の TypeScript 7 は `@typescript/native` の別名でインストールします。ビルド前にも同じ検査を実行します。
+`bun run check` は TypeScript 7 と `@sveltejs/ts-content-mapper` で Svelte ファイルを検査し、続いて Vite 設定を型検査します。ビルド前にも同じ検査を実行します。
 
 削除済みの Svelte ファイルの診断が残る場合は、生成キャッシュ `.svelte-check` を退避してから再実行してください。
